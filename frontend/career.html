@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNORA | Career Progress</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0c0a14;
+    background-image:
+        radial-gradient(circle at 12% 15%, rgba(134, 85, 199, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(197, 165, 255, 0.10), transparent 36%);
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 235px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #191323;
+    border-right: 1px solid #352644;
+    padding: 28px 18px;
+    z-index: 50;
+}
+
+.logo {
+    color: #c5a5ff;
+    font-size: 29px;
+    letter-spacing: 4px;
+}
+
+.tagline {
+    color: #9586a8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 8px 0 40px;
+}
+
+.menu a {
+    display: block;
+    padding: 14px;
+    margin: 9px 0;
+    text-decoration: none;
+    color: #c5b9d5;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #38264e;
+    color: #c5a5ff;
+}
+
+.logout {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+}
+
+.logout a {
+    color: #d49bba;
+    text-decoration: none;
+    display: block;
+    padding: 10px 14px;
+}
+
+/* MAIN */
+.main {
+    margin-left: 235px;
+    padding: 32px;
+    max-width: 1650px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+}
+
+.topbar-sub {
+    color: #9586a8;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reminder-pill {
+    background: #291d38;
+    color: #ffd38c;
+    border: 1px solid #4d356b;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reminder-pill:hover {
+    background: #38264e;
+}
+
+.profile {
+    background: #291d38;
+    color: #c5a5ff;
+    padding: 11px 18px;
+    border-radius: 25px;
+    border: 1px solid #3c2a52;
+    white-space: nowrap;
+}
+
+/* BUTTONS */
+button, .btn-link {
+    border: none;
+    cursor: pointer;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.primary {
+    background: linear-gradient(90deg, #8655c7, #a27ae8);
+    color: #fff;
+}
+
+.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(134, 85, 199, 0.35);
+}
+
+.secondary {
+    background: #271d36;
+    color: #d6c8eb;
+    border: 1px solid #3d2c54;
+}
+
+.secondary:hover {
+    background: #332546;
+}
+
+.danger {
+    background: rgba(220, 76, 100, 0.16);
+    color: #ff99ab;
+    border: 1px solid rgba(220, 76, 100, 0.35);
+}
+
+.danger:hover {
+    background: rgba(220, 76, 100, 0.28);
+}
+
+.sm-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+/* TABS */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #2b1f3a;
+    padding-bottom: 14px;
+}
+
+.tab-btn {
+    background: #191323;
+    color: #b7a9c8;
+    border: 1px solid #352644;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.tab-btn:hover {
+    border-color: #8655c7;
+    color: #fff;
+}
+
+.tab-btn.active {
+    background: linear-gradient(90deg, #6e42ab, #9468dc);
+    color: #fff;
+    border-color: #b794f6;
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CARDS & GRIDS */
+.welcome-banner {
+    padding: 28px 32px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #392451, #21152f, #171020);
+    border: 1px solid #49345e;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.welcome-banner h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.welcome-banner h2 span {
+    color: #c5a5ff;
+}
+
+.welcome-banner p {
+    color: #b7a9c8;
+    font-size: 14px;
+}
+
+.overall-box {
+    min-width: 260px;
+    background: rgba(12, 10, 20, 0.55);
+    border: 1px solid #4b3566;
+    border-radius: 14px;
+    padding: 16px 20px;
+}
+
+.overall-box .label {
+    font-size: 12px;
+    color: #b7a9c8;
+    margin-bottom: 6px;
+}
+
+.overall-box .pct {
+    font-size: 28px;
+    font-weight: 700;
+    color: #c5a5ff;
+    margin-bottom: 8px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #191323;
+    border: 1px solid #352644;
+    border-radius: 16px;
+    padding: 22px;
+    transition: 0.25s;
+}
+
+.card:hover {
+    border-color: #8b60cf;
+    transform: translateY(-2px);
+}
+
+.stat-card .stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.stat-card .stat-icon {
+    font-size: 24px;
+}
+
+.stat-card .stat-val {
+    font-size: 28px;
+    font-weight: 700;
+    color: #c5a5ff;
+    margin-bottom: 4px;
+}
+
+.stat-card .stat-label {
+    color: #b7a9c8;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* PROGRESS BAR */
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #2a1e3a;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8655c7, #c5a5ff);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+}
+
+/* BADGES */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-purple { background: rgba(197, 165, 255, 0.16); color: #c5a5ff; border: 1px solid rgba(197, 165, 255, 0.3); }
+.badge-green { background: rgba(74, 222, 128, 0.14); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.3); }
+.badge-amber { background: rgba(251, 191, 36, 0.14); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.3); }
+.badge-red { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.35); }
+.badge-blue { background: rgba(96, 165, 250, 0.15); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.3); }
+
+/* SECTION HEADER */
+.section-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-bar h2 {
+    font-size: 20px;
+    color: #e9dfff;
+}
+
+.filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    background: #191323;
+    color: #b7a9c8;
+    border: 1px solid #352644;
+    padding: 7px 13px;
+    border-radius: 99px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.pill.active {
+    background: #38264e;
+    color: #c5a5ff;
+    border-color: #a27ae8;
+}
+
+/* TIMELINE FOR ROADMAP */
+.timeline {
+    position: relative;
+    padding-left: 26px;
+    margin-top: 14px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: #3a2950;
+}
+
+.timeline-step {
+    position: relative;
+    background: #130e1c;
+    border: 1px solid #322343;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+}
+
+.timeline-step.done {
+    border-color: rgba(74, 222, 128, 0.4);
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -23px;
+    top: 18px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #2e2140;
+    border: 2px solid #9468dc;
+}
+
+.timeline-step.done .timeline-dot {
+    background: #4ade80;
+    border-color: #4ade80;
+}
+
+/* KANBAN FOR INTERNSHIPS */
+.kanban {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(220px, 1fr));
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.kanban-col {
+    background: #140f1d;
+    border: 1px solid #2e2140;
+    border-radius: 14px;
+    padding: 14px;
+    min-height: 260px;
+}
+
+.kanban-col-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #2a1e3a;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c5a5ff;
+}
+
+.kanban-card {
+    background: #1d152a;
+    border: 1px solid #38284e;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.kanban-card h4 {
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 3px;
+}
+
+.kanban-card .role {
+    font-size: 12px;
+    color: #c5a5ff;
+    margin-bottom: 8px;
+}
+
+/* RESUME & PORTFOLIO */
+.resume-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.resume-paper {
+    background: #ffffff;
+    color: #1f1b2e;
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    line-height: 1.5;
+}
+
+.resume-paper h2 {
+    color: #2c1654;
+    font-size: 24px;
+    margin-bottom: 2px;
+}
+
+.resume-paper .r-headline {
+    color: #6b3fa0;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.resume-paper .r-contact {
+    font-size: 12px;
+    color: #4b4558;
+    margin-bottom: 14px;
+}
+
+.resume-paper .r-sec {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px solid #dfd7ec;
+}
+
+.resume-paper .r-sec h3 {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #5b2e91;
+    margin-bottom: 8px;
+}
+
+.resume-paper .r-item {
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+/* FORMS & MODALS */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 12px;
+    color: #c5b9d5;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    background: #120d1a;
+    border: 1px solid #3a2a4d;
+    border-radius: 9px;
+    padding: 10px 12px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #c5a5ff;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 6, 14, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 200;
+}
+
+.modal-backdrop.open {
+    display: flex;
+}
+
+.modal-box {
+    background: #191323;
+    border: 1px solid #49345e;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.modal-head h3 {
+    color: #c5a5ff;
+    font-size: 19px;
+}
+
+/* EMPTY STATE & TOAST */
+.empty-state {
+    text-align: center;
+    padding: 42px 24px;
+    background: #191323;
+    border: 1px dashed #3d2c54;
+    border-radius: 16px;
+    color: #9586a8;
+}
+
+.empty-state .e-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 500;
+    display: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.toast.show { display: block; }
+.toast.success { background: #1c3b2b; color: #9cf5bf; border: 1px solid #358359; }
+.toast.error { background: #3f1b24; color: #ffb3c1; border: 1px solid #8a3346; }
+.toast.info { background: #291d38; color: #c5a5ff; border: 1px solid #593c7c; }
+
+.muted { color: #9586a8; font-size: 13px; }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+/* RESPONSIVE */
+@media (max-width: 1050px) {
+    .resume-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 750px) {
+    .sidebar { width: 75px; padding: 20px 8px; }
+    .logo { font-size: 17px; letter-spacing: 1px; }
+    .tagline { display: none; }
+    .menu a { font-size: 0; text-align: center; }
+    .menu a:first-letter { font-size: 20px; }
+    .logout { left: 5px; right: 5px; }
+    .logout a { font-size: 11px; padding: 5px; }
+    .main { margin-left: 75px; padding: 18px; }
+    .form-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+    body * { visibility: hidden; }
+    #resumePreviewPaper, #resumePreviewPaper * { visibility: visible; }
+    #resumePreviewPaper {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+        padding: 18px;
+    }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <h1 class="logo">UNORA.</h1>
+    <p class="tagline">YOUR STUDENT COMPANION</p>
+    <nav class="menu">
+        <a href="dashboard.html">🏠 Home</a>
+        <a href="deadlines.html">📅 Deadlines</a>
+        <a href="documents.html">📁 Documents</a>
+        <a href="projects.html">🚀 Projects</a>
+        <a href="career.html" class="active">🎯 Career</a>
+    </nav>
+    <div class="logout">
+        <a href="#" onclick="logout()">↪ Logout</a>
+    </div>
+</aside>
+
+<main class="main">
+    <div class="topbar">
+        <div>
+            <h1>Career Progress</h1>
+            <p class="topbar-sub">Build skills, track certifications, plan roadmaps, manage internships, and craft your portfolio</p>
+        </div>
+        <div class="topbar-right">
+            <button class="reminder-pill" onclick="switchTab('overview')">
+                🔔 <span id="reminderCount">0</span> Reminders
+            </button>
+            <div class="profile">👤 <span id="profileName">Student</span></div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">📊 Overview</button>
+        <button class="tab-btn" data-tab="skills" onclick="switchTab('skills')">⚡ My Skills</button>
+        <button class="tab-btn" data-tab="certifications" onclick="switchTab('certifications')">🏅 Certifications</button>
+        <button class="tab-btn" data-tab="goals" onclick="switchTab('goals')">🎯 Career Goals</button>
+        <button class="tab-btn" data-tab="roadmap" onclick="switchTab('roadmap')">🗺️ Learning Roadmap</button>
+        <button class="tab-btn" data-tab="internships" onclick="switchTab('internships')">💼 Internships</button>
+        <button class="tab-btn" data-tab="resume" onclick="switchTab('resume')">📄 Resume & Portfolio</button>
+    </div>
+
+    <!-- 1. OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+        <div class="welcome-banner">
+            <div>
+                <h2>Welcome back, <span id="welcomeStudentName">Student</span>! 🚀</h2>
+                <p>Stay consistent with your career preparation. Every skill, certification, and project brings you closer to your goal.</p>
+            </div>
+            <div class="overall-box">
+                <div class="label">Overall Career Preparation</div>
+                <div class="pct" id="ovOverallPct">0%</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="ovOverallBar" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-3" id="overviewCards">
+            <div class="card stat-card">
+                <div class="stat-top"><span>Total Skills Added</span><span class="stat-icon">⚡</span></div>
+                <div class="stat-val" id="ovSkillsCount">0</div>
+                <div class="stat-label" id="ovSkillsSub">0 Technical • 0 Soft</div>
+                <div class="progress-track"><div class="progress-fill" id="ovSkillsBar" style="width:0%"></div></div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-top"><span>Certifications Completed</span><span class="stat-icon">🏅</span></div>
+                <div class="stat-val" id="ovCertsCount">0</div>
+                <div class="stat-label" id="ovCertsSub">0 total tracked</div>
+                <div class="progress-track"><div class="progress-fill" id="ovCertsBar" style="width:0%"></div></div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-top"><span>Active Career Goals</span><span class="stat-icon">🎯</span></div>
+                <div class="stat-val" id="ovGoalsCount">0</div>
+                <div class="stat-label" id="ovGoalsSub">0 completed</div>
+                <div class="progress-track"><div class="progress-fill" id="ovGoalsBar" style="width:0%"></div></div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-top"><span>Learning Roadmap Progress</span><span class="stat-icon">🗺️</span></div>
+                <div class="stat-val" id="ovRoadmapPct">0%</div>
+                <div class="stat-label" id="ovRoadmapSub">0 / 0 steps completed</div>
+                <div class="progress-track"><div class="progress-fill" id="ovRoadmapBar" style="width:0%"></div></div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-top"><span>Internship Applications</span><span class="stat-icon">💼</span></div>
+                <div class="stat-val" id="ovInternCount">0</div>
+                <div class="stat-label" id="ovInternSub">0 interviews • 0 selected</div>
+                <div class="progress-track"><div class="progress-fill" id="ovInternBar" style="width:0%"></div></div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-top"><span>Portfolio Readiness</span><span class="stat-icon">📄</span></div>
+                <div class="stat-val" id="ovReadyPct">0%</div>
+                <div class="stat-label">Skills, certs, goals & roadmaps</div>
+                <div class="progress-track"><div class="progress-fill" id="ovReadyBar" style="width:0%"></div></div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 22px;">
+            <div class="section-bar" style="margin-bottom: 12px;">
+                <h2>🔔 Upcoming Career Reminders</h2>
+            </div>
+            <div id="overviewRemindersList"></div>
+        </div>
+    </section>
+
+    <!-- 2. MY SKILLS -->
+    <section id="tab-skills" class="tab-panel">
+        <div class="section-bar">
+            <h2>My Skills</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <div class="filter-pills">
+                    <button class="pill active" onclick="setSkillFilter('All', this)">All</button>
+                    <button class="pill" onclick="setSkillFilter('Technical', this)">Technical Skills</button>
+                    <button class="pill" onclick="setSkillFilter('Soft', this)">Soft Skills</button>
+                </div>
+                <button class="primary" onclick="openSkillModal()">+ Add Skill</button>
+            </div>
+        </div>
+        <div id="skillsContainer"></div>
+    </section>
+
+    <!-- 3. CERTIFICATIONS -->
+    <section id="tab-certifications" class="tab-panel">
+        <div class="section-bar">
+            <h2>Certification Manager</h2>
+            <button class="primary" onclick="openCertModal()">+ Add Certification</button>
+        </div>
+        <div id="certsContainer"></div>
+    </section>
+
+    <!-- 4. CAREER GOALS -->
+    <section id="tab-goals" class="tab-panel">
+        <div class="section-bar">
+            <h2>Career Goals</h2>
+            <button class="primary" onclick="openGoalModal()">+ Add Career Goal</button>
+        </div>
+        <div id="goalsContainer"></div>
+    </section>
+
+    <!-- 5. LEARNING ROADMAP -->
+    <section id="tab-roadmap" class="tab-panel">
+        <div class="section-bar">
+            <h2>Learning Roadmaps</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="secondary" onclick="loadSampleRoadmap('python_developer')">🐍 Load Python Developer Sample</button>
+                <button class="secondary" onclick="loadSampleRoadmap('fullstack_developer')">🌐 Load Full Stack Sample</button>
+                <button class="primary" onclick="openRoadmapModal()">+ Create Roadmap</button>
+            </div>
+        </div>
+        <div id="roadmapsContainer"></div>
+    </section>
+
+    <!-- 6. INTERNSHIP TRACKER -->
+    <section id="tab-internships" class="tab-panel">
+        <div class="section-bar">
+            <h2>Internship Tracker</h2>
+            <button class="primary" onclick="openInternshipModal()">+ Add Internship</button>
+        </div>
+        <div id="internshipsContainer"></div>
+    </section>
+
+    <!-- 7. RESUME & PORTFOLIO -->
+    <section id="tab-resume" class="tab-panel">
+        <div class="section-bar">
+            <h2>Resume & Career Portfolio</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="secondary" onclick="window.print()">🖨️ Print / Save PDF</button>
+                <button class="primary" onclick="downloadResumePdf()">⬇ Download PDF Resume</button>
+            </div>
+        </div>
+
+        <div class="resume-layout">
+            <!-- Editor Column -->
+            <div class="card">
+                <h3 style="color:#c5a5ff; margin-bottom:14px;">Profile & Portfolio Details</h3>
+                <form id="profileForm" onsubmit="saveProfile(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profFullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Headline / Target Role</label>
+                            <input type="text" id="profHeadline" placeholder="e.g. Aspiring Python & Flask Developer">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="profEmail">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" id="profPhone">
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="profLocation" placeholder="City, Country">
+                        </div>
+                        <div class="form-group">
+                            <label>LinkedIn URL</label>
+                            <input type="url" id="profLinkedin" placeholder="https://linkedin.com/in/...">
+                        </div>
+                        <div class="form-group">
+                            <label>GitHub URL</label>
+                            <input type="url" id="profGithub" placeholder="https://github.com/...">
+                        </div>
+                        <div class="form-group">
+                            <label>Portfolio URL</label>
+                            <input type="url" id="profPortfolio" placeholder="https://...">
+                        </div>
+                        <div class="form-group full">
+                            <label>Professional Summary</label>
+                            <textarea id="profSummary" placeholder="Brief summary of your strengths, interests, and career goals..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div style="margin-top:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <label style="font-size:13px; color:#c5a5ff;">Education</label>
+                            <button type="button" class="secondary sm-btn" onclick="addEducationRow()">+ Add Education</button>
+                        </div>
+                        <div id="educationEditor"></div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div style="margin-top:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <label style="font-size:13px; color:#c5a5ff;">Internship Experience</label>
+                            <button type="button" class="secondary sm-btn" onclick="addExperienceRow()">+ Add Experience</button>
+                        </div>
+                        <div id="experienceEditor"></div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div style="margin-top:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <label style="font-size:13px; color:#c5a5ff;">Achievements</label>
+                            <button type="button" class="secondary sm-btn" onclick="addAchievementRow()">+ Add Achievement</button>
+                        </div>
+                        <div id="achievementsEditor"></div>
+                    </div>
+
+                    <!-- UNORA Project Tracker Integration -->
+                    <div style="margin-top:18px; padding-top:14px; border-top:1px solid #352644;">
+                        <label style="font-size:13px; color:#c5a5ff; display:block; margin-bottom:6px;">
+                            UNORA Project Tracker Integration
+                        </label>
+                        <p class="muted" style="margin-bottom:10px;">Select projects from your UNORA Project Tracker to feature in your Career Portfolio & Resume (no duplicate records created).</p>
+                        <div id="trackerProjectsPicker"></div>
+                    </div>
+
+                    <div style="margin-top:18px; display:flex; gap:10px;">
+                        <button type="submit" class="primary">💾 Save Resume & Portfolio</button>
+                    </div>
+                </form>
+
+                <!-- Optional External Resume Upload -->
+                <div style="margin-top:20px; padding-top:16px; border-top:1px solid #352644;">
+                    <label style="font-size:13px; color:#c5a5ff; display:block; margin-bottom:8px;">Upload External Resume File (PDF / DOCX)</label>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                        <input type="file" id="externalResumeInput" accept=".pdf,.doc,.docx" style="max-width:280px;">
+                        <button type="button" class="secondary" onclick="uploadExternalResume()">⬆ Upload File</button>
+                    </div>
+                    <div id="externalResumeStatus" class="muted" style="margin-top:8px;"></div>
+                </div>
+            </div>
+
+            <!-- Live Preview Column -->
+            <div class="resume-paper" id="resumePreviewPaper">
+                <div class="muted">Loading resume preview...</div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- MODALS -->
+<!-- Skill Modal -->
+<div class="modal-backdrop" id="skillModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3 id="skillModalTitle">Add Skill</h3>
+            <button class="secondary sm-btn" onclick="closeModal('skillModal')">✕</button>
+        </div>
+        <form onsubmit="submitSkill(event)">
+            <input type="hidden" id="skillEditId">
+            <div class="form-group">
+                <label>Category</label>
+                <select id="skillCategory" required>
+                    <option value="Technical">Technical Skills</option>
+                    <option value="Soft">Soft Skills</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Skill Name</label>
+                <input type="text" id="skillName" placeholder="e.g. Python, SQL, Communication" required>
+            </div>
+            <div class="form-group">
+                <label>Proficiency</label>
+                <select id="skillProficiency" required>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Learning Progress: <span id="skillProgressVal">50</span>%</label>
+                <input type="range" id="skillProgress" min="0" max="100" value="50" oninput="document.getElementById('skillProgressVal').textContent=this.value">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+                <button type="button" class="secondary" onclick="closeModal('skillModal')">Cancel</button>
+                <button type="submit" class="primary">Save Skill</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Certification Modal -->
+<div class="modal-backdrop" id="certModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3 id="certModalTitle">Add Certification</h3>
+            <button class="secondary sm-btn" onclick="closeModal('certModal')">✕</button>
+        </div>
+        <form onsubmit="submitCert(event)">
+            <input type="hidden" id="certEditId">
+            <div class="form-group">
+                <label>Certification Name</label>
+                <input type="text" id="certName" placeholder="e.g. Python for Everybody" required>
+            </div>
+            <div class="form-group">
+                <label>Issuing Organization</label>
+                <input type="text" id="certIssuer" placeholder="e.g. Coursera, AWS, Google" required>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Issue Date</label>
+                    <input type="date" id="certIssueDate">
+                </div>
+                <div class="form-group">
+                    <label>Expiry Date (optional)</label>
+                    <input type="date" id="certExpiryDate">
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="certStatus">
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Credential Link (optional)</label>
+                    <input type="url" id="certUrl" placeholder="https://...">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Upload Certificate (PDF / PNG / JPG)</label>
+                <input type="file" id="certFile" accept=".pdf,.png,.jpg,.jpeg,.webp">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+                <button type="button" class="secondary" onclick="closeModal('certModal')">Cancel</button>
+                <button type="submit" class="primary">Save Certification</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Goal Modal -->
+<div class="modal-backdrop" id="goalModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3 id="goalModalTitle">Add Career Goal</h3>
+            <button class="secondary sm-btn" onclick="closeModal('goalModal')">✕</button>
+        </div>
+        <form onsubmit="submitGoal(event)">
+            <input type="hidden" id="goalEditId">
+            <div class="form-group">
+                <label>Goal Title</label>
+                <input type="text" id="goalTitle" placeholder="e.g. Become a Python Developer" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="goalDesc" placeholder="What does achieving this goal look like?"></textarea>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Target Date</label>
+                    <input type="date" id="goalTargetDate">
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="goalPriority">
+                        <option value="Urgent">Urgent</option>
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="goalStatus">
+                        <option value="Not Started">Not Started</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Progress: <span id="goalProgressVal">0</span>%</label>
+                    <input type="range" id="goalProgress" min="0" max="100" value="0" oninput="document.getElementById('goalProgressVal').textContent=this.value">
+                </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+                <button type="button" class="secondary" onclick="closeModal('goalModal')">Cancel</button>
+                <button type="submit" class="primary">Save Goal</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Roadmap Modal -->
+<div class="modal-backdrop" id="roadmapModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3 id="roadmapModalTitle">Create Learning Roadmap</h3>
+            <button class="secondary sm-btn" onclick="closeModal('roadmapModal')">✕</button>
+        </div>
+        <form onsubmit="submitRoadmap(event)">
+            <input type="hidden" id="roadmapEditId">
+            <div class="form-group">
+                <label>Roadmap Title</label>
+                <input type="text" id="roadmapTitle" placeholder="e.g. Python Developer Roadmap" required>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" id="roadmapCategory" placeholder="e.g. Backend, AI/ML, Web">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="roadmapDesc" placeholder="Describe your learning path..."></textarea>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+                <button type="button" class="secondary" onclick="closeModal('roadmapModal')">Cancel</button>
+                <button type="submit" class="primary">Save Roadmap</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Roadmap Step Modal -->
+<div class="modal-backdrop" id="stepModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3 id="stepModalTitle">Add Roadmap Step</h3>
+            <button class="secondary sm-btn" onclick="closeModal('stepModal')">✕</button>
+        </div>
+        <form onsubmit="submitStep(event)">
+            <input type="hidden" id="stepRoadmapId">
+            <input type="hidden" id="stepEditId">
+            <div class="form-group">
+                <label>Step Title</label>
+                <input type="text" id="stepTitle" placeholder="e.g. Flask Development" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="stepDesc" placeholder="Topics or resources to cover..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Target Date (optional)</label>
+                <input type="date" id="stepTargetDate">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+                <button type="button" class="secondary" onclick="closeModal('stepModal')">Cancel</button>
+                <button type="submit" class="primary">Save Step</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Internship Modal -->
+<div class="modal-backdrop" id="internshipModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3 id="internshipModalTitle">Add Internship Application</h3>
+            <button class="secondary sm-btn" onclick="closeModal('internshipModal')">✕</button>
+        </div>
+        <form onsubmit="submitInternship(event)">
+            <input type="hidden" id="internEditId">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" id="internCompany" required>
+                </div>
+                <div class="form-group">
+                    <label>Internship Role</label>
+                    <input type="text" id="internRole" placeholder="e.g. Software Engineering Intern" required>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="internStatus">
+                        <option value="Interested">Interested</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview Scheduled">Interview Scheduled</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Application Date</label>
+                    <input type="date" id="internAppDate">
+                </div>
+                <div class="form-group">
+                    <label>Interview Date (optional)</label>
+                    <input type="date" id="internInterviewDate">
+                </div>
+                <div class="form-group">
+                    <label>Application Link</label>
+                    <input type="url" id="internUrl" placeholder="https://...">
+                </div>
+                <div class="form-group full">
+                    <label>Notes</label>
+                    <textarea id="internNotes" placeholder="Recruiter info, prep topics, status notes..."></textarea>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+                <button type="button" class="secondary" onclick="closeModal('internshipModal')">Cancel</button>
+                <button type="submit" class="primary">Save Application</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "http://127.0.0.1:5000/api";
+const studentId = localStorage.getItem("studentId");
+const studentName = localStorage.getItem("studentName");
+
+if (!studentId || !studentName) {
+    window.location.href = "login.html";
+}
+
+document.getElementById("profileName").textContent = studentName || "Student";
+document.getElementById("welcomeStudentName").textContent = studentName || "Student";
+
+function logout() {
+    localStorage.removeItem("studentName");
+    localStorage.removeItem("studentId");
+    window.location.href = "login.html";
+}
+
+let state = {
+    overview: null,
+    skills: [],
+    skillFilter: "All",
+    certifications: [],
+    goals: [],
+    roadmaps: [],
+    internships: [],
+    profileBundle: null,
+    education: [],
+    experience: [],
+    achievements: [],
+};
+
+function showToast(msg, type = "info") {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.className = `toast show ${type}`;
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => { el.className = "toast"; }, 3200);
+}
+
+async function apiRequest(path, options = {}) {
+    const res = await fetch(`${API}${path}`, options);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+        throw new Error(data.message || "Request failed");
+    }
+    return data;
+}
+
+function escapeHtml(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function switchTab(tabName) {
+    document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+    });
+    document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("active", p.id === `tab-${tabName}`);
+    });
+}
+
+function daysUntil(dateStr) {
+    if (!dateStr) return null;
+    const d = new Date(dateStr.slice(0, 10) + "T00:00:00");
+    if (isNaN(d.getTime())) return null;
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return Math.round((d - now) / (1000 * 60 * 60 * 24));
+}
+
+// ---------------------------------------------------------------------------
+// Load All Data
+// ---------------------------------------------------------------------------
+
+async function refreshAll() {
+    try {
+        await Promise.all([
+            loadOverview(),
+            loadSkills(),
+            loadCertifications(),
+            loadGoals(),
+            loadRoadmaps(),
+            loadInternships(),
+            loadProfile(),
+        ]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function loadOverview() {
+    const data = await apiRequest(`/career/overview?student_id=${studentId}`);
+    state.overview = data;
+
+    document.getElementById("ovOverallPct").textContent = `${data.overall_progress}%`;
+    document.getElementById("ovOverallBar").style.width = `${data.overall_progress}%`;
+    document.getElementById("ovReadyPct").textContent = `${data.overall_progress}%`;
+    document.getElementById("ovReadyBar").style.width = `${data.overall_progress}%`;
+
+    document.getElementById("ovSkillsCount").textContent = data.total_skills;
+    document.getElementById("ovSkillsSub").textContent = `${data.technical_skills} Technical • ${data.soft_skills} Soft`;
+    document.getElementById("ovSkillsBar").style.width = `${data.avg_skill_progress}%`;
+
+    document.getElementById("ovCertsCount").textContent = data.certifications_completed;
+    document.getElementById("ovCertsSub").textContent = `${data.certifications_total} total tracked`;
+    const certPct = data.certifications_total > 0 ? Math.round((data.certifications_completed / data.certifications_total) * 100) : 0;
+    document.getElementById("ovCertsBar").style.width = `${certPct}%`;
+
+    document.getElementById("ovGoalsCount").textContent = data.active_goals;
+    document.getElementById("ovGoalsSub").textContent = `${data.completed_goals} completed of ${data.total_goals}`;
+    const goalPct = data.total_goals > 0 ? Math.round((data.completed_goals / data.total_goals) * 100) : 0;
+    document.getElementById("ovGoalsBar").style.width = `${goalPct}%`;
+
+    document.getElementById("ovRoadmapPct").textContent = `${data.roadmap_progress}%`;
+    document.getElementById("ovRoadmapSub").textContent = `${data.completed_steps} / ${data.total_steps} steps completed`;
+    document.getElementById("ovRoadmapBar").style.width = `${data.roadmap_progress}%`;
+
+    document.getElementById("ovInternCount").textContent = data.internship_applications;
+    document.getElementById("ovInternSub").textContent = `${data.interviews_scheduled} interviews • ${data.internships_selected} selected`;
+    const internPct = data.internship_applications > 0 ? Math.min(100, data.internship_applications * 20) : 0;
+    document.getElementById("ovInternBar").style.width = `${internPct}%`;
+
+    const reminders = data.reminders || [];
+    document.getElementById("reminderCount").textContent = reminders.length;
+    const listEl = document.getElementById("overviewRemindersList");
+    if (!reminders.length) {
+        listEl.innerHTML = `<p class="muted">No urgent career reminders right now. You're all caught up!</p>`;
+    } else {
+        listEl.innerHTML = reminders.map(r => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:10px; background:#130e1c; border:1px solid #2e2140; margin-bottom:8px; gap:10px; flex-wrap:wrap;">
+                <div>
+                    <span class="badge ${r.severity === 'overdue' ? 'badge-red' : 'badge-amber'}" style="margin-right:8px;">${escapeHtml(r.kind)}</span>
+                    <span>${escapeHtml(r.title)}</span>
+                </div>
+                <span class="muted">${escapeHtml(r.due_date)}</span>
+            </div>
+        `).join("");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Skills
+// ---------------------------------------------------------------------------
+
+async function loadSkills() {
+    const data = await apiRequest(`/career/skills?student_id=${studentId}`);
+    state.skills = data.skills || [];
+    renderSkills();
+}
+
+function setSkillFilter(cat, btn) {
+    state.skillFilter = cat;
+    document.querySelectorAll("#tab-skills .pill").forEach(p => p.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderSkills();
+}
+
+function renderSkills() {
+    const container = document.getElementById("skillsContainer");
+    const filtered = state.skillFilter === "All"
+        ? state.skills
+        : state.skills.filter(s => s.category === state.skillFilter);
+
+    if (!filtered.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="e-icon">⚡</div>
+                <p>No skills added yet. Start by adding Technical or Soft skills like Python, SQL, or Communication.</p>
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = `<div class="grid-3">` + filtered.map(s => `
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
+                <div>
+                    <h3 style="color:#fff; font-size:17px;">${escapeHtml(s.name)}</h3>
+                    <span class="badge ${s.category === 'Technical' ? 'badge-purple' : 'badge-blue'}" style="margin-top:6px;">${escapeHtml(s.category)} Skill</span>
+                </div>
+                <span class="badge badge-green">${escapeHtml(s.proficiency)}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#b7a9c8; margin:12px 0 6px;">
+                <span>Learning Progress</span>
+                <strong>${s.progress}%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${s.progress}%"></div></div>
+            <div style="margin-top:10px;">
+                <input type="range" min="0" max="100" value="${s.progress}" onchange="quickUpdateSkill(${s.id}, this.value)">
+            </div>
+            <div class="row-actions">
+                <button class="secondary sm-btn" onclick="openSkillModal(${s.id})">✏️ Edit</button>
+                <button class="danger sm-btn" onclick="deleteSkill(${s.id})">🗑️ Delete</button>
+            </div>
+        </div>
+    `).join("") + `</div>`;
+}
+
+function openSkillModal(editId = null) {
+    document.getElementById("skillEditId").value = editId || "";
+    if (editId) {
+        const s = state.skills.find(x => x.id === editId);
+        document.getElementById("skillModalTitle").textContent = "Edit Skill";
+        document.getElementById("skillCategory").value = s.category;
+        document.getElementById("skillName").value = s.name;
+        document.getElementById("skillProficiency").value = s.proficiency;
+        document.getElementById("skillProgress").value = s.progress;
+        document.getElementById("skillProgressVal").textContent = s.progress;
+    } else {
+        document.getElementById("skillModalTitle").textContent = "Add Skill";
+        document.getElementById("skillCategory").value = "Technical";
+        document.getElementById("skillName").value = "";
+        document.getElementById("skillProficiency").value = "Beginner";
+        document.getElementById("skillProgress").value = 30;
+        document.getElementById("skillProgressVal").textContent = 30;
+    }
+    openModal("skillModal");
+}
+
+async function submitSkill(e) {
+    e.preventDefault();
+    const editId = document.getElementById("skillEditId").value;
+    const payload = {
+        student_id: Number(studentId),
+        category: document.getElementById("skillCategory").value,
+        name: document.getElementById("skillName").value.trim(),
+        proficiency: document.getElementById("skillProficiency").value,
+        progress: Number(document.getElementById("skillProgress").value),
+    };
+    try {
+        if (editId) {
+            await apiRequest(`/career/skills/${editId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            showToast("Skill updated", "success");
+        } else {
+            await apiRequest("/career/skills", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            showToast("Skill added", "success");
+        }
+        closeModal("skillModal");
+        await Promise.all([loadSkills(), loadOverview(), loadProfile()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function quickUpdateSkill(id, progress) {
+    try {
+        await apiRequest(`/career/skills/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ student_id: Number(studentId), progress: Number(progress) }),
+        });
+        await Promise.all([loadSkills(), loadOverview(), loadProfile()]);
+        showToast("Skill progress updated", "success");
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function deleteSkill(id) {
+    if (!confirm("Delete this skill?")) return;
+    try {
+        await apiRequest(`/career/skills/${id}?student_id=${studentId}`, { method: "DELETE" });
+        showToast("Skill deleted", "success");
+        await Promise.all([loadSkills(), loadOverview(), loadProfile()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Certifications
+// ---------------------------------------------------------------------------
+
+async function loadCertifications() {
+    const data = await apiRequest(`/career/certifications?student_id=${studentId}`);
+    state.certifications = data.certifications || [];
+    renderCertifications();
+}
+
+function renderCertifications() {
+    const container = document.getElementById("certsContainer");
+    if (!state.certifications.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="e-icon">🏅</div>
+                <p>No certifications yet. Add your completed or in-progress certifications and upload PDFs/images.</p>
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = `<div class="grid-2">` + state.certifications.map(c => {
+        const expDays = daysUntil(c.expiry_date);
+        let expBadge = "";
+        if (expDays !== null) {
+            if (expDays < 0) expBadge = `<span class="badge badge-red">Expired</span>`;
+            else if (expDays <= 30) expBadge = `<span class="badge badge-amber">Expires in ${expDays}d</span>`;
+        }
+        const fileActions = c.stored_name ? `
+            <a class="btn-link secondary sm-btn" href="${API}/career/certifications/${c.id}/file?student_id=${studentId}" target="_blank">👁️ View File</a>
+            <a class="btn-link secondary sm-btn" href="${API}/career/certifications/${c.id}/file?student_id=${studentId}&download=1">⬇ Download</a>
+        ` : "";
+        const linkBtn = c.credential_url ? `<a class="btn-link secondary sm-btn" href="${escapeHtml(c.credential_url)}" target="_blank">🔗 Credential</a>` : "";
+
+        return `
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px;">
+                <div>
+                    <h3 style="color:#c5a5ff; font-size:17px;">${escapeHtml(c.name)}</h3>
+                    <div class="muted" style="margin-top:3px;">${escapeHtml(c.issuer)}</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <span class="badge ${c.status === 'Completed' ? 'badge-green' : 'badge-amber'}">${escapeHtml(c.status)}</span>
+                    ${expBadge}
+                </div>
+            </div>
+            <div class="muted" style="margin-top:10px;">
+                ${c.issue_date ? `Issued: ${escapeHtml(c.issue_date)}` : "No issue date"}
+                ${c.expiry_date ? ` • Expires: ${escapeHtml(c.expiry_date)}` : ""}
+            </div>
+            ${c.original_name ? `<div class="muted" style="margin-top:6px;">📎 ${escapeHtml(c.original_name)}</div>` : ""}
+            <div class="row-actions">
+                ${fileActions}
+                ${linkBtn}
+                <button class="secondary sm-btn" onclick="openCertModal(${c.id})">✏️ Edit</button>
+                <button class="danger sm-btn" onclick="deleteCert(${c.id})">🗑️ Delete</button>
+            </div>
+        </div>`;
+    }).join("") + `</div>`;
+}
+
+function openCertModal(editId = null) {
+    document.getElementById("certEditId").value = editId || "";
+    document.getElementById("certFile").value = "";
+    if (editId) {
+        const c = state.certifications.find(x => x.id === editId);
+        document.getElementById("certModalTitle").textContent = "Edit Certification";
+        document.getElementById("certName").value = c.name;
+        document.getElementById("certIssuer").value = c.issuer;
+        document.getElementById("certIssueDate").value = c.issue_date || "";
+        document.getElementById("certExpiryDate").value = c.expiry_date || "";
+        document.getElementById("certStatus").value = c.status;
+        document.getElementById("certUrl").value = c.credential_url || "";
+    } else {
+        document.getElementById("certModalTitle").textContent = "Add Certification";
+        document.getElementById("certName").value = "";
+        document.getElementById("certIssuer").value = "";
+        document.getElementById("certIssueDate").value = "";
+        document.getElementById("certExpiryDate").value = "";
+        document.getElementById("certStatus").value = "In Progress";
+        document.getElementById("certUrl").value = "";
+    }
+    openModal("certModal");
+}
+
+async function submitCert(e) {
+    e.preventDefault();
+    const editId = document.getElementById("certEditId").value;
+    const fd = new FormData();
+    fd.append("student_id", studentId);
+    fd.append("name", document.getElementById("certName").value.trim());
+    fd.append("issuer", document.getElementById("certIssuer").value.trim());
+    fd.append("issue_date", document.getElementById("certIssueDate").value);
+    fd.append("expiry_date", document.getElementById("certExpiryDate").value);
+    fd.append("status", document.getElementById("certStatus").value);
+    fd.append("credential_url", document.getElementById("certUrl").value.trim());
+    const file = document.getElementById("certFile").files[0];
+    if (file) fd.append("file", file);
+
+    try {
+        if (editId) {
+            await apiRequest(`/career/certifications/${editId}`, { method: "PUT", body: fd });
+            showToast("Certification updated", "success");
+        } else {
+            await apiRequest("/career/certifications", { method: "POST", body: fd });
+            showToast("Certification added", "success");
+        }
+        closeModal("certModal");
+        await Promise.all([loadCertifications(), loadOverview(), loadProfile()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function deleteCert(id) {
+    if (!confirm("Delete this certification?")) return;
+    try {
+        await apiRequest(`/career/certifications/${id}?student_id=${studentId}`, { method: "DELETE" });
+        showToast("Certification deleted", "success");
+        await Promise.all([loadCertifications(), loadOverview(), loadProfile()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Career Goals
+// ---------------------------------------------------------------------------
+
+async function loadGoals() {
+    const data = await apiRequest(`/career/goals?student_id=${studentId}`);
+    state.goals = data.goals || [];
+    renderGoals();
+}
+
+function renderGoals() {
+    const container = document.getElementById("goalsContainer");
+    if (!state.goals.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="e-icon">🎯</div>
+                <p>No career goals yet. Create goals like "Become a Python Developer" or "Get an Internship".</p>
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = `<div class="grid-2">` + state.goals.map(g => {
+        const d = daysUntil(g.target_date);
+        let dueBadge = "";
+        if (g.status !== "Completed" && d !== null) {
+            if (d < 0) dueBadge = `<span class="badge badge-red">Overdue ${Math.abs(d)}d</span>`;
+            else if (d <= 7) dueBadge = `<span class="badge badge-amber">Due in ${d}d</span>`;
+        }
+        const prioClass = g.priority === "Urgent" ? "badge-red" : g.priority === "High" ? "badge-amber" : "badge-purple";
+        const statClass = g.status === "Completed" ? "badge-green" : g.status === "In Progress" ? "badge-blue" : "badge-purple";
+
+        return `
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <h3 style="color:#fff; font-size:17px;">${escapeHtml(g.title)}</h3>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <span class="badge ${prioClass}">${escapeHtml(g.priority)}</span>
+                    <span class="badge ${statClass}">${escapeHtml(g.status)}</span>
+                    ${dueBadge}
+                </div>
+            </div>
+            ${g.description ? `<p class="muted" style="margin-top:8px;">${escapeHtml(g.description)}</p>` : ""}
+            <div class="muted" style="margin-top:8px;">Target Date: ${g.target_date ? escapeHtml(g.target_date) : "Not set"}</div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#b7a9c8; margin:12px 0 6px;">
+                <span>Progress</span>
+                <strong>${g.progress}%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${g.progress}%"></div></div>
+            <div style="margin-top:10px;">
+                <input type="range" min="0" max="100" value="${g.progress}" onchange="quickUpdateGoal(${g.id}, this.value)">
+            </div>
+            <div class="row-actions">
+                <button class="secondary sm-btn" onclick="openGoalModal(${g.id})">✏️ Edit</button>
+                <button class="danger sm-btn" onclick="deleteGoal(${g.id})">🗑️ Delete</button>
+            </div>
+        </div>`;
+    }).join("") + `</div>`;
+}
+
+function openGoalModal(editId = null) {
+    document.getElementById("goalEditId").value = editId || "";
+    if (editId) {
+        const g = state.goals.find(x => x.id === editId);
+        document.getElementById("goalModalTitle").textContent = "Edit Career Goal";
+        document.getElementById("goalTitle").value = g.title;
+        document.getElementById("goalDesc").value = g.description || "";
+        document.getElementById("goalTargetDate").value = g.target_date || "";
+        document.getElementById("goalPriority").value = g.priority;
+        document.getElementById("goalStatus").value = g.status;
+        document.getElementById("goalProgress").value = g.progress;
+        document.getElementById("goalProgressVal").textContent = g.progress;
+    } else {
+        document.getElementById("goalModalTitle").textContent = "Add Career Goal";
+        document.getElementById("goalTitle").value = "";
+        document.getElementById("goalDesc").value = "";
+        document.getElementById("goalTargetDate").value = "";
+        document.getElementById("goalPriority").value = "Medium";
+        document.getElementById("goalStatus").value = "Not Started";
+        document.getElementById("goalProgress").value = 0;
+        document.getElementById("goalProgressVal").textContent = 0;
+    }
+    openModal("goalModal");
+}
+
+async function submitGoal(e) {
+    e.preventDefault();
+    const editId = document.getElementById("goalEditId").value;
+    const payload = {
+        student_id: Number(studentId),
+        title: document.getElementById("goalTitle").value.trim(),
+        description: document.getElementById("goalDesc").value.trim(),
+        target_date: document.getElementById("goalTargetDate").value,
+        priority: document.getElementById("goalPriority").value,
+        status: document.getElementById("goalStatus").value,
+        progress: Number(document.getElementById("goalProgress").value),
+    };
+    try {
+        if (editId) {
+            await apiRequest(`/career/goals/${editId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            showToast("Goal updated", "success");
+        } else {
+            await apiRequest("/career/goals", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            showToast("Career goal added", "success");
+        }
+        closeModal("goalModal");
+        await Promise.all([loadGoals(), loadOverview()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function quickUpdateGoal(id, progress) {
+    try {
+        await apiRequest(`/career/goals/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ student_id: Number(studentId), progress: Number(progress) }),
+        });
+        await Promise.all([loadGoals(), loadOverview()]);
+        showToast("Goal progress updated", "success");
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function deleteGoal(id) {
+    if (!confirm("Delete this career goal?")) return;
+    try {
+        await apiRequest(`/career/goals/${id}?student_id=${studentId}`, { method: "DELETE" });
+        showToast("Goal deleted", "success");
+        await Promise.all([loadGoals(), loadOverview()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Learning Roadmaps
+// ---------------------------------------------------------------------------
+
+async function loadRoadmaps() {
+    const data = await apiRequest(`/career/roadmaps?student_id=${studentId}`);
+    state.roadmaps = data.roadmaps || [];
+    renderRoadmaps();
+}
+
+function renderRoadmaps() {
+    const container = document.getElementById("roadmapsContainer");
+    if (!state.roadmaps.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="e-icon">🗺️</div>
+                <p>No learning roadmaps yet. Create a custom roadmap or click "Load Python Developer Sample" above!</p>
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = state.roadmaps.map(rm => {
+        const stepsHtml = rm.steps.length
+            ? `<div class="timeline">` + rm.steps.map((st, idx) => `
+                <div class="timeline-step ${st.is_completed ? 'done' : ''}">
+                    <div class="timeline-dot"></div>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+                        <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px; color:#fff;">
+                            <input type="checkbox" style="width:auto;" ${st.is_completed ? 'checked' : ''} onchange="toggleStep(${st.id}, this.checked)">
+                            <span style="${st.is_completed ? 'text-decoration:line-through; color:#9586a8;' : ''}">${idx + 1}. ${escapeHtml(st.title)}</span>
+                        </label>
+                        <div style="display:flex; gap:6px; align-items:center;">
+                            ${st.target_date ? `<span class="badge badge-purple">${escapeHtml(st.target_date)}</span>` : ""}
+                            <button class="secondary sm-btn" onclick="openStepModal(${rm.id}, ${st.id})">✏️</button>
+                            <button class="danger sm-btn" onclick="deleteStep(${st.id})">🗑️</button>
+                        </div>
+                    </div>
+                    ${st.description ? `<p class="muted" style="margin-top:6px; margin-left:24px;">${escapeHtml(st.description)}</p>` : ""}
+                </div>`).join("") + `</div>`
+            : `<p class="muted" style="margin-top:12px;">No steps added yet. Add your first learning milestone!</p>`;
+
+        return `
+        <div class="card" style="margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+                <div>
+                    <h3 style="color:#c5a5ff; font-size:19px;">${escapeHtml(rm.title)}</h3>
+                    <div class="muted" style="margin-top:4px;">${escapeHtml(rm.category)} • ${rm.completed_steps}/${rm.total_steps} steps completed (${rm.progress}%)</div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="primary sm-btn" onclick="openStepModal(${rm.id})">+ Add Step</button>
+                    <button class="secondary sm-btn" onclick="openRoadmapModal(${rm.id})">✏️ Edit</button>
+                    <button class="danger sm-btn" onclick="deleteRoadmap(${rm.id})">🗑️ Delete</button>
+                </div>
+            </div>
+            ${rm.description ? `<p class="muted" style="margin-top:8px;">${escapeHtml(rm.description)}</p>` : ""}
+            <div class="progress-track" style="margin-top:12px;"><div class="progress-fill" style="width:${rm.progress}%"></div></div>
+            ${stepsHtml}
+        </div>`;
+    }).join("");
+}
+
+async function loadSampleRoadmap(template) {
+    try {
+        await apiRequest("/career/roadmaps/sample", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ student_id: Number(studentId), template }),
+        });
+        showToast("Sample roadmap loaded!", "success");
+        await Promise.all([loadRoadmaps(), loadOverview()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+function openRoadmapModal(editId = null) {
+    document.getElementById("roadmapEditId").value = editId || "";
+    if (editId) {
+        const rm = state.roadmaps.find(x => x.id === editId);
+        document.getElementById("roadmapModalTitle").textContent = "Edit Roadmap";
+        document.getElementById("roadmapTitle").value = rm.title;
+        document.getElementById("roadmapCategory").value = rm.category || "";
+        document.getElementById("roadmapDesc").value = rm.description || "";
+    } else {
+        document.getElementById("roadmapModalTitle").textContent = "Create Learning Roadmap";
+        document.getElementById("roadmapTitle").value = "";
+        document.getElementById("roadmapCategory").value = "Software Development";
+        document.getElementById("roadmapDesc").value = "";
+    }
+    openModal("roadmapModal");
+}
+
+async function submitRoadmap(e) {
+    e.preventDefault();
+    const editId = document.getElementById("roadmapEditId").value;
+    const payload = {
+        student_id: Number(studentId),
+        title: document.getElementById("roadmapTitle").value.trim(),
+        category: document.getElementById("roadmapCategory").value.trim(),
+        description: document.getElementById("roadmapDesc").value.trim(),
+    };
+    try {
+        if (editId) {
+            await apiRequest(`/career/roadmaps/${editId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            showToast("Roadmap updated", "success");
+        } else {
+            await apiRequest("/career/roadmaps", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            showToast("Roadmap created", "success");
+        }
+        closeModal("roadmapModal");
+        await Promise.all([loadRoadmaps(), loadOverview()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function deleteRoadmap(id) {
+    if (!confirm("Delete this roadmap and all its steps?")) return;
+    try {
+        await apiRequest(`/career/roadmaps/${id}?student_id=${studentId}`, { method: "DELETE" });
+        showToast("Roadmap deleted", "success");
+        await Promise.all([loadRoadmaps(), loadOverview()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+function openStepModal(roadmapId, stepId = null) {
+    document.getElementById("stepRoadmapId").value = roadmapId;
+    document.getElementById("stepEditId").value = stepId || "";
+    if (stepId) {
+        const rm = state.roadmaps.find(x => x.id === roadmapId);
+        const st = rm.steps.find(x => x.id === stepId);
+        document.getElementById("stepModalTitle").textContent = "Edit Step";
+        document.getElementById("stepTitle").value = st.title;
+        document.getElementById("stepDesc").value = st.description || "";
+        document.getElementById("stepTargetDate").value = st.target_date || "";
+    } else {
+        document.getElementById("stepModalTitle").textContent = "Add Roadmap Step";
+        document.getElementById("stepTitle").value = "";
+        document.getElementById("stepDesc").value = "";
+        document.getElementById("stepTargetDate").value = "";
+    }
+    openModal("stepModal");
+}
+
+async function submitStep(e) {
+    e.preventDefault();
+    const roadmapId = document.getElementById("stepRoadmapId").value;
+    const stepId = document.getElementById("stepEditId").value;
+    const payload = {
+        student_id: Number(studentId),
+        title: document.getElementById("stepTitle").value.trim(),
+        description: document.getElementById("stepDesc").value.trim(),
+        target_date: document.getElementById("stepTargetDate").value,
+    };
+    try {
+        if (stepId) {
+            await apiRequest(`/career/roadmap-steps/${stepId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            showToast("Step updated", "success");
+        } else {
+            await apiRequest(`/career/roadmaps/${roadmapId}/steps`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            showToast("Step added", "success");
+        }
+        closeModal("stepModal");
+        await Promise.all([loadRoadmaps(), loadOverview()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function toggleStep(stepId, isDone) {
+    try {
+        await apiRequest(`/career/roadmap-steps/${stepId}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ student_id: Number(studentId), is_completed: isDone }),
+        });
+        await Promise.all([loadRoadmaps(), loadOverview()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function deleteStep(stepId) {
+    if (!confirm("Delete this step?")) return;
+    try {
+        await apiRequest(`/career/roadmap-steps/${stepId}?student_id=${studentId}`, { method: "DELETE" });
+        showToast("Step deleted", "success");
+        await Promise.all([loadRoadmaps(), loadOverview()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Internships Kanban
+// ---------------------------------------------------------------------------
+
+const INTERNSHIP_STATUSES = ["Interested", "Applied", "Interview Scheduled", "Selected", "Rejected"];
+
+async function loadInternships() {
+    const data = await apiRequest(`/career/internships?student_id=${studentId}`);
+    state.internships = data.internships || [];
+    renderInternships();
+}
+
+function renderInternships() {
+    const container = document.getElementById("internshipsContainer");
+    if (!state.internships.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="e-icon">💼</div>
+                <p>No internship applications tracked yet. Add companies and roles to manage your pipeline.</p>
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = `<div class="kanban">` + INTERNSHIP_STATUSES.map(status => {
+        const items = state.internships.filter(i => i.status === status);
+        const cards = items.map(it => {
+            const ivDays = daysUntil(it.interview_date);
+            const ivBadge = (ivDays !== null && ivDays >= 0 && ivDays <= 7 && it.status !== "Rejected")
+                ? `<span class="badge badge-amber" style="margin-bottom:6px;">Interview in ${ivDays}d</span>` : "";
+            const statusOpts = INTERNSHIP_STATUSES.map(st =>
+                `<option value="${st}" ${st === it.status ? 'selected' : ''}>${st}</option>`
+            ).join("");
+            return `
+            <div class="kanban-card">
+                ${ivBadge}
+                <h4>${escapeHtml(it.company)}</h4>
+                <div class="role">${escapeHtml(it.role)}</div>
+                ${it.application_date ? `<div class="muted" style="font-size:11px;">Applied: ${escapeHtml(it.application_date)}</div>` : ""}
+                ${it.interview_date ? `<div class="muted" style="font-size:11px;">Interview: ${escapeHtml(it.interview_date)}</div>` : ""}
+                ${it.notes ? `<p class="muted" style="font-size:11px; margin-top:6px;">${escapeHtml(it.notes)}</p>` : ""}
+                <select style="margin-top:8px; padding:6px 8px; font-size:12px;" onchange="quickUpdateInternshipStatus(${it.id}, this.value)">
+                    ${statusOpts}
+                </select>
+                <div class="row-actions" style="margin-top:8px;">
+                    ${it.application_url ? `<a class="btn-link secondary sm-btn" href="${escapeHtml(it.application_url)}" target="_blank">🔗</a>` : ""}
+                    <button class="secondary sm-btn" onclick="openInternshipModal(${it.id})">✏️</button>
+                    <button class="danger sm-btn" onclick="deleteInternship(${it.id})">🗑️</button>
+                </div>
+            </div>`;
+        }).join("");
+
+        return `
+        <div class="kanban-col">
+            <div class="kanban-col-head">
+                <span>${status}</span>
+                <span class="badge badge-purple">${items.length}</span>
+            </div>
+            ${cards || `<p class="muted" style="font-size:12px;">No items</p>`}
+        </div>`;
+    }).join("") + `</div>`;
+}
+
+function openInternshipModal(editId = null) {
+    document.getElementById("internEditId").value = editId || "";
+    if (editId) {
+        const it = state.internships.find(x => x.id === editId);
+        document.getElementById("internshipModalTitle").textContent = "Edit Internship";
+        document.getElementById("internCompany").value = it.company;
+        document.getElementById("internRole").value = it.role;
+        document.getElementById("internStatus").value = it.status;
+        document.getElementById("internAppDate").value = it.application_date || "";
+        document.getElementById("internInterviewDate").value = it.interview_date || "";
+        document.getElementById("internUrl").value = it.application_url || "";
+        document.getElementById("internNotes").value = it.notes || "";
+    } else {
+        document.getElementById("internshipModalTitle").textContent = "Add Internship Application";
+        document.getElementById("internCompany").value = "";
+        document.getElementById("internRole").value = "";
+        document.getElementById("internStatus").value = "Interested";
+        document.getElementById("internAppDate").value = "";
+        document.getElementById("internInterviewDate").value = "";
+        document.getElementById("internUrl").value = "";
+        document.getElementById("internNotes").value = "";
+    }
+    openModal("internshipModal");
+}
+
+async function submitInternship(e) {
+    e.preventDefault();
+    const editId = document.getElementById("internEditId").value;
+    const payload = {
+        student_id: Number(studentId),
+        company: document.getElementById("internCompany").value.trim(),
+        role: document.getElementById("internRole").value.trim(),
+        status: document.getElementById("internStatus").value,
+        application_date: document.getElementById("internAppDate").value,
+        interview_date: document.getElementById("internInterviewDate").value,
+        application_url: document.getElementById("internUrl").value.trim(),
+        notes: document.getElementById("internNotes").value.trim(),
+    };
+    try {
+        if (editId) {
+            await apiRequest(`/career/internships/${editId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            showToast("Internship updated", "success");
+        } else {
+            await apiRequest("/career/internships", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            showToast("Internship added", "success");
+        }
+        closeModal("internshipModal");
+        await Promise.all([loadInternships(), loadOverview()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function quickUpdateInternshipStatus(id, status) {
+    try {
+        await apiRequest(`/career/internships/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ student_id: Number(studentId), status }),
+        });
+        await Promise.all([loadInternships(), loadOverview()]);
+        showToast(`Moved to ${status}`, "success");
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function deleteInternship(id) {
+    if (!confirm("Delete this internship application?")) return;
+    try {
+        await apiRequest(`/career/internships/${id}?student_id=${studentId}`, { method: "DELETE" });
+        showToast("Internship deleted", "success");
+        await Promise.all([loadInternships(), loadOverview()]);
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Resume & Portfolio
+// ---------------------------------------------------------------------------
+
+async function loadProfile() {
+    const bundle = await apiRequest(`/career/profile?student_id=${studentId}`);
+    state.profileBundle = bundle;
+    const p = bundle.profile;
+
+    document.getElementById("profFullName").value = p.full_name || bundle.student_name || "";
+    document.getElementById("profHeadline").value = p.headline || "";
+    document.getElementById("profEmail").value = p.email || "";
+    document.getElementById("profPhone").value = p.phone || "";
+    document.getElementById("profLocation").value = p.location || "";
+    document.getElementById("profLinkedin").value = p.linkedin_url || "";
+    document.getElementById("profGithub").value = p.github_url || "";
+    document.getElementById("profPortfolio").value = p.portfolio_url || "";
+    document.getElementById("profSummary").value = p.summary || "";
+
+    state.education = p.education || [];
+    state.experience = p.experience || [];
+    state.achievements = p.achievements || [];
+
+    renderEducationEditor();
+    renderExperienceEditor();
+    renderAchievementsEditor();
+    renderTrackerProjectsPicker();
+    renderExternalResumeStatus(p);
+    renderResumePreview();
+}
+
+function renderEducationEditor() {
+    const el = document.getElementById("educationEditor");
+    if (!state.education.length) {
+        el.innerHTML = `<p class="muted">No education entries yet.</p>`;
+        return;
+    }
+    el.innerHTML = state.education.map((edu, idx) => `
+        <div style="background:#130e1c; border:1px solid #2e2140; border-radius:10px; padding:10px; margin-bottom:8px;">
+            <div class="form-grid">
+                <input type="text" placeholder="Degree / Program" value="${escapeHtml(edu.degree)}" oninput="state.education[${idx}].degree=this.value; renderResumePreview();">
+                <input type="text" placeholder="Institution" value="${escapeHtml(edu.institution)}" oninput="state.education[${idx}].institution=this.value; renderResumePreview();">
+                <input type="text" placeholder="Year (e.g. 2023 - 2027)" value="${escapeHtml(edu.year)}" oninput="state.education[${idx}].year=this.value; renderResumePreview();">
+                <div style="display:flex; gap:6px;">
+                    <input type="text" placeholder="CGPA / %" value="${escapeHtml(edu.score)}" oninput="state.education[${idx}].score=this.value; renderResumePreview();">
+                    <button type="button" class="danger sm-btn" onclick="state.education.splice(${idx},1); renderEducationEditor(); renderResumePreview();">✕</button>
+                </div>
+            </div>
+        </div>
+    `).join("");
+}
+
+function addEducationRow() {
+    state.education.push({ degree: "", institution: "", year: "", score: "" });
+    renderEducationEditor();
+}
+
+function renderExperienceEditor() {
+    const el = document.getElementById("experienceEditor");
+    if (!state.experience.length) {
+        el.innerHTML = `<p class="muted">No internship experience added yet.</p>`;
+        return;
+    }
+    el.innerHTML = state.experience.map((exp, idx) => `
+        <div style="background:#130e1c; border:1px solid #2e2140; border-radius:10px; padding:10px; margin-bottom:8px;">
+            <div class="form-grid">
+                <input type="text" placeholder="Role" value="${escapeHtml(exp.role)}" oninput="state.experience[${idx}].role=this.value; renderResumePreview();">
+                <input type="text" placeholder="Company" value="${escapeHtml(exp.company)}" oninput="state.experience[${idx}].company=this.value; renderResumePreview();">
+                <input type="text" placeholder="Duration" value="${escapeHtml(exp.duration)}" oninput="state.experience[${idx}].duration=this.value; renderResumePreview();">
+                <button type="button" class="danger sm-btn" onclick="state.experience.splice(${idx},1); renderExperienceEditor(); renderResumePreview();">Remove</button>
+            </div>
+            <textarea style="margin-top:8px;" placeholder="Key contributions..." oninput="state.experience[${idx}].description=this.value; renderResumePreview();">${escapeHtml(exp.description)}</textarea>
+        </div>
+    `).join("");
+}
+
+function addExperienceRow() {
+    state.experience.push({ role: "", company: "", duration: "", description: "" });
+    renderExperienceEditor();
+}
+
+function renderAchievementsEditor() {
+    const el = document.getElementById("achievementsEditor");
+    if (!state.achievements.length) {
+        el.innerHTML = `<p class="muted">No achievements added yet.</p>`;
+        return;
+    }
+    el.innerHTML = state.achievements.map((ach, idx) => `
+        <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input type="text" placeholder="Achievement or award..." value="${escapeHtml(ach)}" oninput="state.achievements[${idx}]=this.value; renderResumePreview();">
+            <button type="button" class="danger sm-btn" onclick="state.achievements.splice(${idx},1); renderAchievementsEditor(); renderResumePreview();">✕</button>
+        </div>
+    `).join("");
+}
+
+function addAchievementRow() {
+    state.achievements.push("");
+    renderAchievementsEditor();
+}
+
+function renderTrackerProjectsPicker() {
+    const el = document.getElementById("trackerProjectsPicker");
+    const projects = state.profileBundle.tracker_projects || [];
+    const selected = new Set(state.profileBundle.profile.selected_project_ids || []);
+
+    if (!projects.length) {
+        el.innerHTML = `<p class="muted">No projects found in UNORA Project Tracker yet. <a href="projects.html" style="color:#c5a5ff;">Create one in Projects →</a></p>`;
+        return;
+    }
+
+    el.innerHTML = projects.map(p => `
+        <label style="display:flex; align-items:flex-start; gap:10px; padding:10px; background:#130e1c; border:1px solid #2e2140; border-radius:10px; margin-bottom:8px; cursor:pointer;">
+            <input type="checkbox" class="tracker-proj-cb" value="${p.id}" style="width:auto; margin-top:3px;" ${selected.has(p.id) ? "checked" : ""} onchange="renderResumePreview()">
+            <div>
+                <div style="color:#fff; font-size:13px;">${escapeHtml(p.title)} <span class="badge ${p.status === 'Completed' ? 'badge-green' : 'badge-purple'}" style="margin-left:6px;">${escapeHtml(p.status)}</span></div>
+                ${p.technologies ? `<div class="muted" style="font-size:11px; margin-top:2px;">Tech: ${escapeHtml(p.technologies)}</div>` : ""}
+            </div>
+        </label>
+    `).join("");
+}
+
+function renderExternalResumeStatus(p) {
+    const el = document.getElementById("externalResumeStatus");
+    if (!p.resume_stored_name) {
+        el.innerHTML = "No external resume uploaded.";
+        return;
+    }
+    el.innerHTML = `Uploaded: <strong>${escapeHtml(p.resume_original_name)}</strong>
+        <a href="${API}/career/profile/resume-file?student_id=${studentId}&download=1" style="color:#c5a5ff; margin-left:10px;">⬇ Download</a>
+        <button type="button" class="danger sm-btn" style="margin-left:8px;" onclick="deleteExternalResume()">Remove</button>`;
+}
+
+async function uploadExternalResume() {
+    const file = document.getElementById("externalResumeInput").files[0];
+    if (!file) {
+        showToast("Please select a PDF or DOCX file first", "error");
+        return;
+    }
+    const fd = new FormData();
+    fd.append("student_id", studentId);
+    fd.append("file", file);
+    try {
+        await apiRequest("/career/profile/resume-file", { method: "POST", body: fd });
+        showToast("Resume file uploaded", "success");
+        await loadProfile();
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function deleteExternalResume() {
+    try {
+        await apiRequest(`/career/profile/resume-file?student_id=${studentId}`, { method: "DELETE" });
+        showToast("Uploaded resume removed", "success");
+        await loadProfile();
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+async function saveProfile(e) {
+    e.preventDefault();
+    const selectedIds = Array.from(document.querySelectorAll(".tracker-proj-cb:checked")).map(cb => Number(cb.value));
+    const payload = {
+        student_id: Number(studentId),
+        full_name: document.getElementById("profFullName").value.trim(),
+        headline: document.getElementById("profHeadline").value.trim(),
+        email: document.getElementById("profEmail").value.trim(),
+        phone: document.getElementById("profPhone").value.trim(),
+        location: document.getElementById("profLocation").value.trim(),
+        linkedin_url: document.getElementById("profLinkedin").value.trim(),
+        github_url: document.getElementById("profGithub").value.trim(),
+        portfolio_url: document.getElementById("profPortfolio").value.trim(),
+        summary: document.getElementById("profSummary").value.trim(),
+        education: state.education,
+        experience: state.experience,
+        achievements: state.achievements.filter(a => a && a.trim()),
+        selected_project_ids: selectedIds,
+    };
+    try {
+        await apiRequest("/career/profile", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        });
+        showToast("Resume & portfolio saved!", "success");
+        await loadProfile();
+    } catch (err) {
+        showToast(err.message, "error");
+    }
+}
+
+function renderResumePreview() {
+    const paper = document.getElementById("resumePreviewPaper");
+    if (!state.profileBundle) return;
+
+    const fullName = document.getElementById("profFullName").value.trim() || studentName;
+    const headline = document.getElementById("profHeadline").value.trim();
+    const email = document.getElementById("profEmail").value.trim();
+    const phone = document.getElementById("profPhone").value.trim();
+    const location = document.getElementById("profLocation").value.trim();
+    const linkedin = document.getElementById("profLinkedin").value.trim();
+    const github = document.getElementById("profGithub").value.trim();
+    const portfolio = document.getElementById("profPortfolio").value.trim();
+    const summary = document.getElementById("profSummary").value.trim();
+
+    const contacts = [email, phone, location].filter(Boolean).map(escapeHtml).join(" • ");
+    const links = [
+        linkedin ? `<a href="${escapeHtml(linkedin)}" target="_blank">LinkedIn</a>` : "",
+        github ? `<a href="${escapeHtml(github)}" target="_blank">GitHub</a>` : "",
+        portfolio ? `<a href="${escapeHtml(portfolio)}" target="_blank">Portfolio</a>` : "",
+    ].filter(Boolean).join(" • ");
+
+    const techSkills = (state.profileBundle.skills || []).filter(s => s.category === "Technical").map(s => escapeHtml(s.name));
+    const softSkills = (state.profileBundle.skills || []).filter(s => s.category === "Soft").map(s => escapeHtml(s.name));
+
+    const selectedIds = new Set(
+        Array.from(document.querySelectorAll(".tracker-proj-cb:checked")).map(cb => Number(cb.value))
+    );
+    const chosenProjects = (state.profileBundle.tracker_projects || []).filter(p => selectedIds.has(p.id));
+    const certs = state.profileBundle.certifications || [];
+    const achs = state.achievements.filter(a => a && a.trim());
+
+    paper.innerHTML = `
+        <h2>${escapeHtml(fullName)}</h2>
+        ${headline ? `<div class="r-headline">${escapeHtml(headline)}</div>` : ""}
+        <div class="r-contact">${contacts}${contacts && links ? " | " : ""}${links}</div>
+
+        ${summary ? `<div class="r-sec"><h3>Summary</h3><p style="font-size:13px;">${escapeHtml(summary)}</p></div>` : ""}
+
+        ${state.education.length ? `
+            <div class="r-sec"><h3>Education</h3>
+                ${state.education.map(ed => `
+                    <div class="r-item">
+                        <strong>${escapeHtml(ed.degree)}</strong>${ed.institution ? ` — ${escapeHtml(ed.institution)}` : ""}
+                        <div style="font-size:12px; color:#5e5670;">${[ed.year, ed.score].filter(Boolean).map(escapeHtml).join(" | ")}</div>
+                    </div>
+                `).join("")}
+            </div>` : ""}
+
+        ${(techSkills.length || softSkills.length) ? `
+            <div class="r-sec"><h3>Skills</h3>
+                ${techSkills.length ? `<div class="r-item"><strong>Technical:</strong> ${techSkills.join(", ")}</div>` : ""}
+                ${softSkills.length ? `<div class="r-item"><strong>Soft Skills:</strong> ${softSkills.join(", ")}</div>` : ""}
+            </div>` : ""}
+
+        ${chosenProjects.length ? `
+            <div class="r-sec"><h3>Projects</h3>
+                ${chosenProjects.map(pr => `
+                    <div class="r-item">
+                        <strong>${escapeHtml(pr.title)}</strong>${pr.technologies ? ` <span style="color:#5e5670;">(${escapeHtml(pr.technologies)})</span>` : ""}
+                        ${pr.description ? `<div style="font-size:12.5px;">${escapeHtml(pr.description)}</div>` : ""}
+                    </div>
+                `).join("")}
+            </div>` : ""}
+
+        ${state.experience.length ? `
+            <div class="r-sec"><h3>Internship Experience</h3>
+                ${state.experience.map(ex => `
+                    <div class="r-item">
+                        <strong>${escapeHtml(ex.role)}</strong>${ex.company ? ` — ${escapeHtml(ex.company)}` : ""}${ex.duration ? ` (${escapeHtml(ex.duration)})` : ""}
+                        ${ex.description ? `<div style="font-size:12.5px;">${escapeHtml(ex.description)}</div>` : ""}
+                    </div>
+                `).join("")}
+            </div>` : ""}
+
+        ${certs.length ? `
+            <div class="r-sec"><h3>Certifications</h3>
+                ${certs.map(c => `<div class="r-item">• <strong>${escapeHtml(c.name)}</strong> — ${escapeHtml(c.issuer)} ${c.issue_date ? `(${escapeHtml(c.issue_date)})` : ""}</div>`).join("")}
+            </div>` : ""}
+
+        ${achs.length ? `
+            <div class="r-sec"><h3>Achievements</h3>
+                ${achs.map(a => `<div class="r-item">• ${escapeHtml(a)}</div>`).join("")}
+            </div>` : ""}
+    `;
+}
+
+function downloadResumePdf() {
+    window.open(`${API}/career/resume/pdf?student_id=${studentId}`, "_blank");
+}
+
+// Initial load
+refreshAll();
+</script>
+</body>
+</html>

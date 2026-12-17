@@ -1,0 +1,6 @@
+flask
+gunicorn
+requests
+groq
+
+ffmpeg-python

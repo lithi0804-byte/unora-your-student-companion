@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNORA | Documents &amp; Assignments</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0c0a14;
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(134, 85, 199, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(197, 165, 255, 0.1), transparent 35%);
+    color: #fff;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 235px;
+    height: 100vh;
+    position: fixed;
+    background: #191323;
+    border-right: 1px solid #352644;
+    padding: 28px 18px;
+}
+
+.logo {
+    color: #c5a5ff;
+    font-size: 29px;
+    letter-spacing: 4px;
+}
+
+.tagline {
+    color: #9586a8;
+    font-size: 10px;
+    margin: 8px 0 40px;
+}
+
+.menu a {
+    display: block;
+    padding: 14px;
+    margin: 9px 0;
+    text-decoration: none;
+    color: #c5b9d5;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #38264e;
+    color: #c5a5ff;
+}
+
+.logout {
+    position: absolute;
+    bottom: 25px;
+}
+
+.logout a {
+    color: #d49bba;
+    text-decoration: none;
+}
+
+.main {
+    margin-left: 235px;
+    padding: 32px;
+    max-width: 1650px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+}
+
+.topbar-sub {
+    color: #9586a8;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.profile {
+    background: #291d38;
+    color: #c5a5ff;
+    padding: 11px 18px;
+    border-radius: 25px;
+    border: 1px solid #3c2a52;
+    white-space: nowrap;
+}
+
+/* OVERVIEW CARDS */
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: rgba(25, 19, 35, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid #352644;
+    border-radius: 15px;
+    padding: 16px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    border-color: #62477c;
+}
+
+.stat-card p {
+    color: #aaa1ba;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    margin-top: 10px;
+    font-size: 24px;
+    color: #c5a5ff;
+}
+
+.stat-card small {
+    display: block;
+    margin-top: 5px;
+    color: #8c7ca3;
+    font-size: 11px;
+}
+
+/* SEARCH BAR */
+.search-panel {
+    background: rgba(25, 19, 35, 0.88);
+    backdrop-filter: blur(14px);
+    border: 1px solid #352644;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.search-input-wrap {
+    flex: 1 1 280px;
+    position: relative;
+}
+
+.search-input-wrap input {
+    width: 100%;
+    padding: 11px 14px;
+    margin: 0;
+    border: 1px solid #49345e;
+    border-radius: 10px;
+    background: #100d18;
+    color: #fff;
+    outline: none;
+}
+
+.search-input-wrap input:focus {
+    border-color: #c5a5ff;
+}
+
+.filter-select {
+    width: auto;
+    min-width: 135px;
+    padding: 11px 12px;
+    margin: 0;
+    border: 1px solid #49345e;
+    border-radius: 10px;
+    background: #100d18;
+    color: #fff;
+    outline: none;
+}
+
+.chip-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    background: #241933;
+    color: #c5b9d5;
+    border: 1px solid #3c2a52;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chip.active,
+.chip:hover {
+    background: #3e2958;
+    color: #c5a5ff;
+    border-color: #8655c7;
+}
+
+/* MAIN WORKSPACE LAYOUT */
+.workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: rgba(25, 19, 35, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid #352644;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.panel-heading h2 {
+    font-size: 18px;
+    color: #efe7ff;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.primary {
+    background: linear-gradient(90deg, #8655c7, #a27ae8);
+    color: white;
+}
+
+.primary:hover {
+    opacity: 0.92;
+}
+
+.secondary {
+    background: #30213f;
+    color: #d4baff;
+}
+
+.secondary:hover {
+    background: #3e2b52;
+}
+
+.danger {
+    background: #51262e;
+    color: #ff9999;
+}
+
+.danger:hover {
+    background: #672f3a;
+}
+
+.btn-sm {
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+/* BREADCRUMBS */
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #130e1c;
+    border: 1px solid #352644;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.crumb {
+    color: #c5a5ff;
+    cursor: pointer;
+    background: transparent;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.crumb:hover {
+    background: #2c1f3d;
+}
+
+.crumb-sep {
+    color: #6d5d85;
+}
+
+/* FOLDERS GRID */
+.section-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #9586a8;
+    margin: 10px 0;
+}
+
+.folders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.folder-card {
+    background: #21182d;
+    border: 1px solid #352644;
+    border-radius: 12px;
+    padding: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.folder-card:hover {
+    border-color: #a27ae8;
+    transform: translateY(-2px);
+}
+
+.folder-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.folder-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #efe7ff;
+    word-break: break-word;
+}
+
+.folder-meta {
+    font-size: 11px;
+    color: #9586a8;
+}
+
+.folder-actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* DOCUMENTS LIST */
+.doc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.doc-card {
+    background: #21182d;
+    border: 1px solid #352644;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    transition: 0.2s;
+}
+
+.doc-card:hover {
+    border-color: #7c56b8;
+}
+
+.doc-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 220px;
+    flex: 1;
+}
+
+.file-badge {
+    min-width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #33224a;
+    color: #c5a5ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    border: 1px solid #4e366e;
+}
+
+.doc-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    word-break: break-word;
+}
+
+.doc-meta {
+    font-size: 12px;
+    color: #aaa1ba;
+    margin-top: 4px;
+}
+
+.tag-pill {
+    display: inline-block;
+    background: #2e2042;
+    color: #c5a5ff;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 10px;
+    margin-right: 5px;
+    margin-top: 5px;
+}
+
+.doc-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.fav-btn {
+    background: #2b1f3a;
+    color: #9586a8;
+    font-size: 15px;
+    padding: 6px 10px;
+}
+
+.fav-btn.active {
+    color: #ffd166;
+    background: #3d2e1e;
+}
+
+/* RECENT STRIP */
+.recent-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.recent-item {
+    background: #21182d;
+    border: 1px solid #352644;
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.recent-item:hover {
+    border-color: #a27ae8;
+}
+
+.recent-item strong {
+    display: block;
+    font-size: 13px;
+    color: #efe7ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.recent-item span {
+    font-size: 11px;
+    color: #9586a8;
+}
+
+/* ASSIGNMENTS TRACKER */
+.assignment-card {
+    background: #21182d;
+    border: 1px solid #352644;
+    border-radius: 13px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.assignment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.assignment-header h3 {
+    font-size: 16px;
+    color: #efe7ff;
+}
+
+.assignment-meta {
+    font-size: 12px;
+    color: #aaa1ba;
+    margin-top: 4px;
+}
+
+.progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #c5b9d5;
+    margin: 12px 0 6px;
+}
+
+.progress-track {
+    background: #352644;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8655c7, #c5a5ff);
+    width: 0;
+    transition: width 0.3s ease;
+}
+
+.subtask-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+.subtask-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #171022;
+    border: 1px solid #2f2140;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.subtask-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.subtask-left input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #a27ae8;
+    cursor: pointer;
+}
+
+.subtask-title {
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.subtask-title.done {
+    text-decoration: line-through;
+    color: #8a7ca1;
+}
+
+.subtask-status {
+    width: auto;
+    margin: 0;
+    padding: 4px 7px;
+    font-size: 11px;
+    background: #100d18;
+    color: #e4d8ff;
+    border: 1px solid #49345e;
+    border-radius: 6px;
+}
+
+.add-subtask-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.add-subtask-row input {
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+.empty {
+    color: #9586a8;
+    text-align: center;
+    padding: 24px 12px;
+    font-size: 13px;
+}
+
+/* MODALS */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 4, 10, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #191323;
+    border: 1px solid #62477c;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.modal-content.wide {
+    max-width: 860px;
+}
+
+.modal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.close {
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    padding: 2px 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px 12px;
+    margin: 6px 0 14px;
+    border: 1px solid #49345e;
+    border-radius: 8px;
+    background: #100d18;
+    color: white;
+    outline: none;
+}
+
+label {
+    color: #c5b9d5;
+    font-size: 12px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.form-buttons button {
+    flex: 1;
+}
+
+.dropzone {
+    border: 2px dashed #5e4480;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    color: #c5b9d5;
+    background: #120d1b;
+    margin: 8px 0 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.dropzone.dragover {
+    border-color: #c5a5ff;
+    background: #231836;
+}
+
+.preview-box {
+    background: #100d18;
+    border: 1px solid #352644;
+    border-radius: 12px;
+    padding: 12px;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-box iframe {
+    width: 100%;
+    height: 62vh;
+    border: none;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.preview-box img {
+    max-width: 100%;
+    max-height: 62vh;
+    border-radius: 8px;
+}
+
+.preview-box pre {
+    width: 100%;
+    max-height: 62vh;
+    overflow: auto;
+    white-space: pre-wrap;
+    color: #e4d8ff;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #2b1d3d;
+    border: 1px solid #8655c7;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    z-index: 30;
+    display: none;
+    font-size: 13px;
+}
+
+@media (max-width: 1200px) {
+    .overview-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 7px;
+    }
+    .logo {
+        font-size: 15px;
+        letter-spacing: 0;
+    }
+    .tagline {
+        display: none;
+    }
+    .menu a {
+        font-size: 0;
+        text-align: center;
+        padding: 12px 3px;
+    }
+    .menu a:first-letter {
+        font-size: 19px;
+    }
+    .main {
+        margin-left: 70px;
+        padding: 16px;
+    }
+    .overview-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .topbar h1 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <h1 class="logo">UNORA.</h1>
+    <p class="tagline">YOUR STUDENT COMPANION</p>
+
+    <nav class="menu">
+        <a href="dashboard.html">🏠 Home</a>
+        <a href="deadlines.html">📅 Deadlines</a>
+        <a href="documents.html" class="active">📁 Documents</a>
+        <a href="projects.html">🚀 Projects</a>
+        <a href="career.html">🎯 Career</a>
+    </nav>
+
+    <div class="logout">
+        <a href="#" onclick="logout()">↪ Logout</a>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>Documents &amp; Assignment Tracker</h1>
+            <p class="topbar-sub">Organize folders, search across everything, and track assignment subtasks.</p>
+        </div>
+        <div class="profile">👤 <span id="profileName">Student</span></div>
+    </header>
+
+    <!-- DASHBOARD OVERVIEW -->
+    <section class="overview-grid">
+        <div class="stat-card">
+            <p>Total Documents</p>
+            <h2 id="statDocs">0</h2>
+            <small>Across all folders</small>
+        </div>
+        <div class="stat-card">
+            <p>Total Folders</p>
+            <h2 id="statFolders">0</h2>
+            <small>Custom &amp; nested</small>
+        </div>
+        <div class="stat-card">
+            <p>Recent Files</p>
+            <h2 id="statRecent">0</h2>
+            <small>Recently accessed</small>
+        </div>
+        <div class="stat-card">
+            <p>Favourite Files</p>
+            <h2 id="statFavs">0</h2>
+            <small>Starred documents</small>
+        </div>
+        <div class="stat-card">
+            <p>Assignment Progress</p>
+            <h2 id="statProgress">0%</h2>
+            <small id="statSubtasks">0 / 0 subtasks</small>
+        </div>
+        <div class="stat-card">
+            <p>Storage Used</p>
+            <h2 id="statStorage">0 KB</h2>
+            <small>Personal vault</small>
+        </div>
+    </section>
+
+    <!-- SMART SEARCH & FILTERS -->
+    <section class="search-panel">
+        <div class="search-input-wrap">
+            <input id="searchInput" type="text" placeholder="🔍 Search by file name, folder, subject, tags, or type (e.g. pdf, Python)...">
+        </div>
+
+        <select id="typeFilter" class="filter-select">
+            <option value="all">All File Types</option>
+            <option value="pdf">PDF</option>
+            <option value="docx">DOCX</option>
+            <option value="pptx">PPTX</option>
+            <option value="txt">TXT</option>
+            <option value="jpg">JPG</option>
+            <option value="png">PNG</option>
+        </select>
+
+        <div class="chip-group">
+            <button type="button" class="chip active" id="chipAll" onclick="setQuickMode('all')">All Files</button>
+            <button type="button" class="chip" id="chipFav" onclick="setQuickMode('fav')">★ Favourites</button>
+            <button type="button" class="chip" id="chipRecent" onclick="setQuickMode('recent')">🕒 Recent</button>
+        </div>
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+    <section class="workspace-grid">
+
+        <!-- LEFT: FILE EXPLORER + RECENT -->
+        <div>
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>📂 Document Explorer</h2>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="secondary" onclick="openFolderModal()">+ New Folder</button>
+                        <button class="primary" onclick="openUploadModal()">+ Upload Files</button>
+                    </div>
+                </div>
+
+                <div class="breadcrumbs" id="breadcrumbs"></div>
+
+                <div id="explorerNotice" style="display:none; font-size:12px; color:#c5a5ff; margin-bottom:12px;"></div>
+
+                <div id="foldersSection">
+                    <div class="section-label">Folders</div>
+                    <div class="folders-grid" id="foldersGrid"></div>
+                </div>
+
+                <div>
+                    <div class="section-label" id="filesLabel">Documents</div>
+                    <div class="doc-list" id="documentsList"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>🕒 Recently Accessed</h2>
+                </div>
+                <div class="recent-list" id="recentList"></div>
+            </div>
+        </div>
+
+        <!-- RIGHT: ASSIGNMENT PROGRESS TRACKER -->
+        <div>
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>🎯 Assignment Progress</h2>
+                    <button class="primary" onclick="openAssignmentModal()">+ New Assignment</button>
+                </div>
+
+                <div id="assignmentsList"></div>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOLDER MODAL -->
+<div class="modal" id="folderModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2 id="folderModalTitle">Create Folder</h2>
+            <button class="close" onclick="closeModal('folderModal')">×</button>
+        </div>
+        <form id="folderForm">
+            <input type="hidden" id="editFolderId">
+            <label>Folder Name *</label>
+            <input id="folderNameInput" required placeholder="e.g. Semester 5, Assignments, Lab Notes...">
+            <div class="form-buttons">
+                <button type="submit" class="primary">Save Folder</button>
+                <button type="button" class="secondary" onclick="closeModal('folderModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- UPLOAD MODAL -->
+<div class="modal" id="uploadModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2>Upload Documents</h2>
+            <button class="close" onclick="closeModal('uploadModal')">×</button>
+        </div>
+        <form id="uploadForm">
+            <label>Target Folder</label>
+            <select id="uploadFolderSelect"></select>
+
+            <label>Select Files (PDF, DOCX, PPTX, TXT, JPG, PNG • max 20 MB each) *</label>
+            <div class="dropzone" id="dropzone">
+                Click to choose files or drag &amp; drop them here
+                <input type="file" id="uploadFilesInput" multiple accept=".pdf,.docx,.pptx,.txt,.jpg,.png" style="display:none;">
+                <div id="selectedFilesText" style="margin-top:8px; font-size:12px; color:#c5a5ff;"></div>
+            </div>
+
+            <label>Subject (optional)</label>
+            <input id="uploadSubject" placeholder="e.g. Python, DBMS, Operating Systems">
+
+            <label>Tags (optional, comma-separated)</label>
+            <input id="uploadTags" placeholder="e.g. assignment, unit-2, exam-prep">
+
+            <div class="form-buttons">
+                <button type="submit" class="primary">Upload</button>
+                <button type="button" class="secondary" onclick="closeModal('uploadModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- EDIT / MOVE DOCUMENT MODAL -->
+<div class="modal" id="editDocModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2>Edit / Move Document</h2>
+            <button class="close" onclick="closeModal('editDocModal')">×</button>
+        </div>
+        <form id="editDocForm">
+            <input type="hidden" id="editDocId">
+
+            <label>File Name *</label>
+            <input id="editDocName" required>
+
+            <label>Move to Folder</label>
+            <select id="editDocFolder"></select>
+
+            <label>Subject</label>
+            <input id="editDocSubject" placeholder="Subject name">
+
+            <label>Tags</label>
+            <input id="editDocTags" placeholder="Comma-separated tags">
+
+            <div class="form-buttons">
+                <button type="submit" class="primary">Save Changes</button>
+                <button type="button" class="secondary" onclick="closeModal('editDocModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal" id="previewModal">
+    <div class="modal-content wide">
+        <div class="modal-heading">
+            <h2 id="previewTitle">Document Preview</h2>
+            <button class="close" onclick="closeModal('previewModal')">×</button>
+        </div>
+        <div class="preview-box" id="previewBox"></div>
+        <div class="form-buttons" style="margin-top:14px;">
+            <button type="button" class="primary" id="previewDownloadBtn">⬇ Download File</button>
+            <button type="button" class="secondary" onclick="closeModal('previewModal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- ASSIGNMENT MODAL -->
+<div class="modal" id="assignmentModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2 id="assignmentModalTitle">New Assignment</h2>
+            <button class="close" onclick="closeModal('assignmentModal')">×</button>
+        </div>
+        <form id="assignmentForm">
+            <input type="hidden" id="editAssignmentId">
+
+            <label>Assignment Title *</label>
+            <input id="assignmentTitleInput" required placeholder="e.g. Python Assignment">
+
+            <label>Subject</label>
+            <input id="assignmentSubjectInput" placeholder="e.g. Python Programming">
+
+            <label>Due Date</label>
+            <input type="date" id="assignmentDueInput">
+
+            <div id="initialSubtasksGroup">
+                <label>Initial Subtasks (one per line, optional)</label>
+                <textarea id="initialSubtasksInput" placeholder="Research&#10;Coding&#10;Testing&#10;Documentation" style="min-height:95px;"></textarea>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="primary">Save Assignment</button>
+                <button type="button" class="secondary" onclick="closeModal('assignmentModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "http://127.0.0.1:5000/api";
+const studentId = localStorage.getItem("studentId");
+const studentName = localStorage.getItem("studentName");
+
+if (!studentId || !studentName) {
+    window.location.href = "login.html";
+}
+
+document.getElementById("profileName").textContent = studentName || "Student";
+
+let folders = [];
+let documentsList = [];
+let assignments = [];
+let currentFolderId = null; // null = Root
+let quickMode = "all"; // "all" | "fav" | "recent"
+let searchTimer = null;
+
+function logout() {
+    localStorage.removeItem("studentName");
+    localStorage.removeItem("studentId");
+    window.location.href = "login.html";
+}
+
+function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 2800);
+}
+
+async function apiRequest(url, options = {}) {
+    const isFormData = options.body instanceof FormData;
+    const headers = isFormData
+        ? { ...(options.headers || {}) }
+        : { "Content-Type": "application/json", ...(options.headers || {}) };
+
+    const response = await fetch(API + url, { ...options, headers });
+    const result = await response.json();
+    if (!response.ok) {
+        throw new Error(result.message || "Request failed");
+    }
+    return result;
+}
+
+function formatBytes(bytes) {
+    if (!bytes) return "0 KB";
+    const units = ["B", "KB", "MB", "GB"];
+    let i = 0;
+    let val = bytes;
+    while (val >= 1024 && i < units.length - 1) {
+        val /= 1024;
+        i++;
+    }
+    return `${val.toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+}
+
+function openModal(id) {
+    document.getElementById(id).style.display = "flex";
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+/* =========================
+   OVERVIEW & LOADERS
+========================= */
+async function loadOverview() {
+    const data = await apiRequest(`/documents/overview?student_id=${studentId}`);
+    document.getElementById("statDocs").textContent = data.total_documents;
+    document.getElementById("statFolders").textContent = data.total_folders;
+    document.getElementById("statRecent").textContent = data.recent_files.length;
+    document.getElementById("statFavs").textContent = data.favourite_count;
+    document.getElementById("statProgress").textContent = `${data.assignment_progress}%`;
+    document.getElementById("statSubtasks").textContent = `${data.completed_subtasks} / ${data.total_subtasks} subtasks`;
+    document.getElementById("statStorage").textContent = formatBytes(data.storage_bytes);
+
+    renderRecentFiles(data.recent_files);
+}
+
+function renderRecentFiles(recent) {
+    const container = document.getElementById("recentList");
+    container.innerHTML = "";
+    if (!recent.length) {
+        container.innerHTML = `<p class="empty" style="grid-column:1/-1;">No recently accessed files yet.</p>`;
+        return;
+    }
+    recent.forEach(doc => {
+        const card = document.createElement("div");
+        card.className = "recent-item";
+        card.onclick = () => previewDocument(doc);
+
+        const title = document.createElement("strong");
+        title.textContent = doc.original_name;
+
+        const meta = document.createElement("span");
+        meta.textContent = `${doc.file_ext.toUpperCase()} • ${doc.folder_path}`;
+
+        card.append(title, meta);
+        container.appendChild(card);
+    });
+}
+
+async function loadFolders() {
+    folders = await apiRequest(`/doc-folders?student_id=${studentId}`);
+    if (currentFolderId !== null && !folders.some(f => f.id === currentFolderId)) {
+        currentFolderId = null;
+    }
+    renderBreadcrumbs();
+    renderFoldersGrid();
+    populateFolderDropdowns();
+}
+
+function populateFolderDropdowns() {
+    const selects = [
+        document.getElementById("uploadFolderSelect"),
+        document.getElementById("editDocFolder")
+    ];
+    selects.forEach(sel => {
+        const prev = sel.value;
+        sel.innerHTML = `<option value="root">Root (No Folder)</option>`;
+        folders.forEach(f => {
+            const opt = document.createElement("option");
+            opt.value = f.id;
+            opt.textContent = f.path;
+            sel.appendChild(opt);
+        });
+        if (prev && [...sel.options].some(o => o.value === prev)) {
+            sel.value = prev;
+        }
+    });
+}
+
+function renderBreadcrumbs() {
+    const bar = document.getElementById("breadcrumbs");
+    bar.innerHTML = "";
+
+    const rootBtn = document.createElement("button");
+    rootBtn.className = "crumb";
+    rootBtn.textContent = "🏠 Root";
+    rootBtn.onclick = () => openFolder(null);
+    bar.appendChild(rootBtn);
+
+    if (currentFolderId === null) return;
+
+    const chain = [];
+    let curr = folders.find(f => f.id === currentFolderId);
+    while (curr) {
+        chain.unshift(curr);
+        curr = folders.find(f => f.id === curr.parent_id);
+    }
+
+    chain.forEach(folder => {
+        const sep = document.createElement("span");
+        sep.className = "crumb-sep";
+        sep.textContent = "›";
+
+        const btn = document.createElement("button");
+        btn.className = "crumb";
+        btn.textContent = folder.name;
+        btn.onclick = () => openFolder(folder.id);
+
+        bar.append(sep, btn);
+    });
+}
+
+function renderFoldersGrid() {
+    const q = document.getElementById("searchInput").value.trim();
+    const section = document.getElementById("foldersSection");
+    const grid = document.getElementById("foldersGrid");
+
+    if (q || quickMode !== "all") {
+        section.style.display = "none";
+        return;
+    }
+
+    section.style.display = "block";
+    grid.innerHTML = "";
+
+    const childFolders = folders.filter(f => f.parent_id === currentFolderId);
+    if (!childFolders.length) {
+        grid.innerHTML = `<p class="empty" style="grid-column:1/-1; padding:12px;">No folders here yet.</p>`;
+        return;
+    }
+
+    childFolders.forEach(folder => {
+        const card = document.createElement("div");
+        card.className = "folder-card";
+        card.onclick = () => openFolder(folder.id);
+
+        const top = document.createElement("div");
+        top.className = "folder-top";
+
+        const name = document.createElement("div");
+        name.className = "folder-name";
+        name.textContent = `📁 ${folder.name}`;
+
+        const actions = document.createElement("div");
+        actions.className = "folder-actions";
+
+        const renameBtn = document.createElement("button");
+        renameBtn.className = "secondary btn-sm";
+        renameBtn.textContent = "✏";
+        renameBtn.title = "Rename folder";
+        renameBtn.onclick = (e) => {
+            e.stopPropagation();
+            openFolderModal(folder);
+        };
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "danger btn-sm";
+        delBtn.textContent = "🗑";
+        delBtn.title = "Delete folder";
+        delBtn.onclick = (e) => {
+            e.stopPropagation();
+            deleteFolder(folder);
+        };
+
+        actions.append(renameBtn, delBtn);
+        top.append(name, actions);
+
+        const meta = document.createElement("div");
+        meta.className = "folder-meta";
+        meta.textContent = `${folder.subfolder_count} folder(s) • ${folder.doc_count} file(s)`;
+
+        card.append(top, meta);
+        grid.appendChild(card);
+    });
+}
+
+function openFolder(folderId) {
+    currentFolderId = folderId;
+    renderBreadcrumbs();
+    renderFoldersGrid();
+    loadDocuments();
+}
+
+function setQuickMode(mode) {
+    quickMode = mode;
+    document.getElementById("chipAll").classList.toggle("active", mode === "all");
+    document.getElementById("chipFav").classList.toggle("active", mode === "fav");
+    document.getElementById("chipRecent").classList.toggle("active", mode === "recent");
+    renderFoldersGrid();
+    loadDocuments();
+}
+
+async function loadDocuments() {
+    const q = document.getElementById("searchInput").value.trim();
+    const fileType = document.getElementById("typeFilter").value;
+    const notice = document.getElementById("explorerNotice");
+
+    const params = new URLSearchParams({ student_id: studentId });
+
+    if (q) {
+        params.set("q", q);
+        params.set("folder_id", "all");
+        notice.style.display = "block";
+        notice.textContent = `Showing search results across all folders for "${q}"`;
+    } else if (quickMode === "fav") {
+        params.set("folder_id", "all");
+        params.set("favourite", "1");
+        notice.style.display = "block";
+        notice.textContent = "Showing all starred favourite documents";
+    } else if (quickMode === "recent") {
+        params.set("folder_id", "all");
+        params.set("recent", "1");
+        notice.style.display = "block";
+        notice.textContent = "Showing recently accessed documents";
+    } else {
+        params.set("folder_id", currentFolderId === null ? "root" : String(currentFolderId));
+        notice.style.display = "none";
+    }
+
+    if (fileType !== "all") {
+        params.set("file_type", fileType);
+    }
+
+    documentsList = await apiRequest(`/documents?${params.toString()}`);
+    renderDocuments();
+}
+
+function renderDocuments() {
+    const list = document.getElementById("documentsList");
+    list.innerHTML = "";
+
+    if (!documentsList.length) {
+        list.innerHTML = `<p class="empty">No documents found here. Upload files or adjust your search.</p>`;
+        return;
+    }
+
+    documentsList.forEach(doc => {
+        const card = document.createElement("div");
+        card.className = "doc-card";
+
+        const info = document.createElement("div");
+        info.className = "doc-info";
+
+        const badge = document.createElement("div");
+        badge.className = "file-badge";
+        badge.textContent = doc.file_ext;
+
+        const textWrap = document.createElement("div");
+
+        const title = document.createElement("div");
+        title.className = "doc-title";
+        title.textContent = doc.original_name;
+
+        const meta = document.createElement("div");
+        meta.className = "doc-meta";
+        meta.textContent = `📁 ${doc.folder_path} • ${formatBytes(doc.file_size)}` +
+            (doc.subject ? ` • ${doc.subject}` : "");
+
+        textWrap.append(title, meta);
+
+        if (doc.tags) {
+            const tagsWrap = document.createElement("div");
+            doc.tags.split(",").map(t => t.trim()).filter(Boolean).forEach(tag => {
+                const pill = document.createElement("span");
+                pill.className = "tag-pill";
+                pill.textContent = `#${tag}`;
+                tagsWrap.appendChild(pill);
+            });
+            textWrap.appendChild(tagsWrap);
+        }
+
+        info.append(badge, textWrap);
+
+        const actions = document.createElement("div");
+        actions.className = "doc-actions";
+
+        const favBtn = document.createElement("button");
+        favBtn.className = `fav-btn ${doc.is_favourite ? "active" : ""}`;
+        favBtn.textContent = doc.is_favourite ? "★" : "☆";
+        favBtn.title = "Toggle favourite";
+        favBtn.onclick = () => toggleFavourite(doc.id);
+
+        const previewBtn = document.createElement("button");
+        previewBtn.className = "secondary btn-sm";
+        previewBtn.textContent = "Preview";
+        previewBtn.onclick = () => previewDocument(doc);
+
+        const downloadBtn = document.createElement("button");
+        downloadBtn.className = "secondary btn-sm";
+        downloadBtn.textContent = "Download";
+        downloadBtn.onclick = () => downloadDocument(doc.id);
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "secondary btn-sm";
+        editBtn.textContent = "Edit / Move";
+        editBtn.onclick = () => openEditDocModal(doc);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "danger btn-sm";
+        delBtn.textContent = "Delete";
+        delBtn.onclick = () => deleteDocument(doc.id);
+
+        actions.append(favBtn, previewBtn, downloadBtn, editBtn, delBtn);
+        card.append(info, actions);
+        list.appendChild(card);
+    });
+}
+
+/* =========================
+   FOLDER & DOCUMENT ACTIONS
+========================= */
+function openFolderModal(folder = null) {
+    document.getElementById("editFolderId").value = folder ? folder.id : "";
+    document.getElementById("folderNameInput").value = folder ? folder.name : "";
+    document.getElementById("folderModalTitle").textContent = folder ? "Rename Folder" : "Create Folder";
+    openModal("folderModal");
+}
+
+document.getElementById("folderForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("editFolderId").value;
+    const name = document.getElementById("folderNameInput").value.trim();
+
+    try {
+        if (id) {
+            await apiRequest(`/doc-folders/${id}`, {
+                method: "PUT",
+                body: JSON.stringify({ student_id: Number(studentId), name })
+            });
+            showToast("Folder renamed");
+        } else {
+            await apiRequest("/doc-folders", {
+                method: "POST",
+                body: JSON.stringify({
+                    student_id: Number(studentId),
+                    name,
+                    parent_id: currentFolderId
+                })
+            });
+            showToast("Folder created");
+        }
+        closeModal("folderModal");
+        await refreshDocumentsArea();
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+async function deleteFolder(folder) {
+    if (!confirm(`Delete folder "${folder.name}" and all its subfolders and files?`)) return;
+    try {
+        await apiRequest(`/doc-folders/${folder.id}?student_id=${studentId}`, { method: "DELETE" });
+        showToast("Folder deleted");
+        await refreshDocumentsArea();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+function openUploadModal() {
+    document.getElementById("uploadForm").reset();
+    document.getElementById("selectedFilesText").textContent = "";
+    populateFolderDropdowns();
+    document.getElementById("uploadFolderSelect").value =
+        currentFolderId === null ? "root" : String(currentFolderId);
+    openModal("uploadModal");
+}
+
+const dropzone = document.getElementById("dropzone");
+const fileInput = document.getElementById("uploadFilesInput");
+
+dropzone.addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => updateSelectedFilesLabel(fileInput.files));
+dropzone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropzone.classList.add("dragover");
+});
+dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+    fileInput.files = e.dataTransfer.files;
+    updateSelectedFilesLabel(fileInput.files);
+});
+
+function updateSelectedFilesLabel(files) {
+    const label = document.getElementById("selectedFilesText");
+    if (!files || !files.length) {
+        label.textContent = "";
+        return;
+    }
+    label.textContent = `${files.length} file(s) selected: ${[...files].map(f => f.name).join(", ")}`;
+}
+
+document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!fileInput.files.length) {
+        alert("Please select at least one file.");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("student_id", studentId);
+    formData.append("folder_id", document.getElementById("uploadFolderSelect").value);
+    formData.append("subject", document.getElementById("uploadSubject").value.trim());
+    formData.append("tags", document.getElementById("uploadTags").value.trim());
+    [...fileInput.files].forEach(f => formData.append("files", f));
+
+    try {
+        const res = await apiRequest("/documents/upload", {
+            method: "POST",
+            body: formData
+        });
+        closeModal("uploadModal");
+        showToast(res.message);
+        await refreshDocumentsArea();
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+function openEditDocModal(doc) {
+    populateFolderDropdowns();
+    document.getElementById("editDocId").value = doc.id;
+    document.getElementById("editDocName").value = doc.original_name;
+    document.getElementById("editDocFolder").value = doc.folder_id === null ? "root" : String(doc.folder_id);
+    document.getElementById("editDocSubject").value = doc.subject || "";
+    document.getElementById("editDocTags").value = doc.tags || "";
+    openModal("editDocModal");
+}
+
+document.getElementById("editDocForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("editDocId").value;
+    const folderVal = document.getElementById("editDocFolder").value;
+
+    try {
+        await apiRequest(`/documents/${id}`, {
+            method: "PUT",
+            body: JSON.stringify({
+                student_id: Number(studentId),
+                original_name: document.getElementById("editDocName").value.trim(),
+                folder_id: folderVal === "root" ? null : Number(folderVal),
+                subject: document.getElementById("editDocSubject").value.trim(),
+                tags: document.getElementById("editDocTags").value.trim()
+            })
+        });
+        closeModal("editDocModal");
+        showToast("Document updated");
+        await refreshDocumentsArea();
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+async function toggleFavourite(docId) {
+    try {
+        await apiRequest(`/documents/${docId}/favourite`, {
+            method: "PATCH",
+            body: JSON.stringify({ student_id: Number(studentId) })
+        });
+        await refreshDocumentsArea();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+function downloadDocument(docId) {
+    window.open(`${API}/documents/${docId}/download?student_id=${studentId}`, "_blank");
+    setTimeout(() => loadOverview(), 600);
+}
+
+async function previewDocument(doc) {
+    const box = document.getElementById("previewBox");
+    document.getElementById("previewTitle").textContent = doc.original_name;
+    document.getElementById("previewDownloadBtn").onclick = () => downloadDocument(doc.id);
+
+    const previewUrl = `${API}/documents/${doc.id}/preview?student_id=${studentId}`;
+    const ext = (doc.file_ext || "").toLowerCase();
+
+    box.innerHTML = "";
+
+    if (ext === "jpg" || ext === "png") {
+        const img = document.createElement("img");
+        img.src = previewUrl;
+        img.alt = doc.original_name;
+        box.appendChild(img);
+    } else if (ext === "pdf") {
+        const iframe = document.createElement("iframe");
+        iframe.src = previewUrl;
+        box.appendChild(iframe);
+    } else if (ext === "txt") {
+        const pre = document.createElement("pre");
+        pre.textContent = "Loading text preview...";
+        box.appendChild(pre);
+        try {
+            const resp = await fetch(previewUrl);
+            pre.textContent = await resp.text();
+        } catch {
+            pre.textContent = "Unable to load text preview.";
+        }
+    } else {
+        const msg = document.createElement("div");
+        msg.style.textAlign = "center";
+        msg.style.color = "#c5b9d5";
+        msg.innerHTML = `<p style="font-size:15px; margin-bottom:8px;">Preview is not directly rendered for <strong>.${ext.toUpperCase()}</strong> files in the browser.</p><p style="font-size:12px; color:#9586a8;">Folder: ${doc.folder_path} • Size: ${formatBytes(doc.file_size)}</p>`;
+        box.appendChild(msg);
+    }
+
+    openModal("previewModal");
+    setTimeout(() => loadOverview(), 500);
+}
+
+async function deleteDocument(docId) {
+    if (!confirm("Delete this document permanently?")) return;
+    try {
+        await apiRequest(`/documents/${docId}?student_id=${studentId}`, { method: "DELETE" });
+        showToast("Document deleted");
+        await refreshDocumentsArea();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+document.getElementById("searchInput").addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        renderFoldersGrid();
+        loadDocuments();
+    }, 220);
+});
+
+document.getElementById("typeFilter").addEventListener("change", () => loadDocuments());
+
+/* =========================
+   ASSIGNMENT PROGRESS TRACKER
+========================= */
+async function loadAssignments() {
+    assignments = await apiRequest(`/assignments?student_id=${studentId}`);
+    renderAssignments();
+}
+
+function renderAssignments() {
+    const container = document.getElementById("assignmentsList");
+    container.innerHTML = "";
+
+    if (!assignments.length) {
+        container.innerHTML = `<p class="empty">No assignments yet. Click "+ New Assignment" to break your work into subtasks.</p>`;
+        return;
+    }
+
+    assignments.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "assignment-card";
+
+        const header = document.createElement("div");
+        header.className = "assignment-header";
+
+        const titleWrap = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const meta = document.createElement("div");
+        meta.className = "assignment-meta";
+        const parts = [];
+        if (item.subject) parts.push(item.subject);
+        if (item.due_at) parts.push(`Due: ${item.due_at}`);
+        meta.textContent = parts.join(" • ") || "No subject or due date";
+
+        titleWrap.append(title, meta);
+
+        const headerActions = document.createElement("div");
+        headerActions.style.display = "flex";
+        headerActions.style.gap = "6px";
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "secondary btn-sm";
+        editBtn.textContent = "Edit";
+        editBtn.onclick = () => openAssignmentModal(item);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "danger btn-sm";
+        delBtn.textContent = "Delete";
+        delBtn.onclick = () => deleteAssignment(item.id);
+
+        headerActions.append(editBtn, delBtn);
+        header.append(titleWrap, headerActions);
+
+        const progRow = document.createElement("div");
+        progRow.className = "progress-row";
+        progRow.innerHTML = `<span>${item.completed_subtasks} of ${item.total_subtasks} subtasks completed</span><strong style="color:#c5a5ff;">${item.progress}%</strong>`;
+
+        const track = document.createElement("div");
+        track.className = "progress-track";
+        const fill = document.createElement("div");
+        fill.className = "progress-fill";
+        fill.style.width = `${item.progress}%`;
+        track.appendChild(fill);
+
+        const subList = document.createElement("div");
+        subList.className = "subtask-list";
+
+        item.subtasks.forEach(sub => {
+            const row = document.createElement("div");
+            row.className = "subtask-item";
+
+            const left = document.createElement("div");
+            left.className = "subtask-left";
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = sub.status === "Completed";
+            cb.onchange = () => updateSubtask(sub.id, {
+                status: cb.checked ? "Completed" : "Pending"
+            });
+
+            const span = document.createElement("span");
+            span.className = `subtask-title ${sub.status === "Completed" ? "done" : ""}`;
+            span.textContent = sub.title;
+            span.title = "Click to rename subtask";
+            span.style.cursor = "pointer";
+            span.onclick = () => {
+                const nextTitle = prompt("Rename subtask:", sub.title);
+                if (nextTitle && nextTitle.trim()) {
+                    updateSubtask(sub.id, { title: nextTitle.trim() });
+                }
+            };
+
+            left.append(cb, span);
+
+            const right = document.createElement("div");
+            right.style.display = "flex";
+            right.style.alignItems = "center";
+            right.style.gap = "5px";
+
+            const sel = document.createElement("select");
+            sel.className = "subtask-status";
+            ["Pending", "In Progress", "Completed"].forEach(st => {
+                const opt = document.createElement("option");
+                opt.value = st;
+                opt.textContent = st;
+                opt.selected = sub.status === st;
+                sel.appendChild(opt);
+            });
+            sel.onchange = () => updateSubtask(sub.id, { status: sel.value });
+
+            const rmBtn = document.createElement("button");
+            rmBtn.className = "danger btn-sm";
+            rmBtn.textContent = "×";
+            rmBtn.onclick = () => deleteSubtask(sub.id);
+
+            right.append(sel, rmBtn);
+            row.append(left, right);
+            subList.appendChild(row);
+        });
+
+        const addRow = document.createElement("div");
+        addRow.className = "add-subtask-row";
+
+        const subInput = document.createElement("input");
+        subInput.placeholder = "Add subtask (e.g. Testing)...";
+        subInput.onkeydown = (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                addSubtask(item.id, subInput);
+            }
+        };
+
+        const addBtn = document.createElement("button");
+        addBtn.className = "secondary btn-sm";
+        addBtn.textContent = "+ Add";
+        addBtn.onclick = () => addSubtask(item.id, subInput);
+
+        addRow.append(subInput, addBtn);
+
+        card.append(header, progRow, track, subList, addRow);
+        container.appendChild(card);
+    });
+}
+
+function openAssignmentModal(item = null) {
+    document.getElementById("editAssignmentId").value = item ? item.id : "";
+    document.getElementById("assignmentTitleInput").value = item ? item.title : "";
+    document.getElementById("assignmentSubjectInput").value = item ? item.subject : "";
+    document.getElementById("assignmentDueInput").value = item ? item.due_at : "";
+    document.getElementById("initialSubtasksInput").value = "";
+    document.getElementById("initialSubtasksGroup").style.display = item ? "none" : "block";
+    document.getElementById("assignmentModalTitle").textContent = item ? "Edit Assignment" : "New Assignment";
+    openModal("assignmentModal");
+}
+
+document.getElementById("assignmentForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("editAssignmentId").value;
+    const payload = {
+        student_id: Number(studentId),
+        title: document.getElementById("assignmentTitleInput").value.trim(),
+        subject: document.getElementById("assignmentSubjectInput").value.trim(),
+        due_at: document.getElementById("assignmentDueInput").value
+    };
+
+    try {
+        if (id) {
+            await apiRequest(`/assignments/${id}`, {
+                method: "PUT",
+                body: JSON.stringify(payload)
+            });
+            showToast("Assignment updated");
+        } else {
+            const rawSubs = document.getElementById("initialSubtasksInput").value;
+            payload.subtasks = rawSubs
+                .split("\n")
+                .map(s => s.trim())
+                .filter(Boolean)
+                .map(title => ({ title, status: "Pending" }));
+
+            await apiRequest("/assignments", {
+                method: "POST",
+                body: JSON.stringify(payload)
+            });
+            showToast("Assignment created");
+        }
+        closeModal("assignmentModal");
+        await refreshAssignmentsArea();
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+async function deleteAssignment(id) {
+    if (!confirm("Delete this assignment and all its subtasks?")) return;
+    try {
+        await apiRequest(`/assignments/${id}?student_id=${studentId}`, { method: "DELETE" });
+        showToast("Assignment deleted");
+        await refreshAssignmentsArea();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function addSubtask(assignmentId, inputEl) {
+    const title = inputEl.value.trim();
+    if (!title) return;
+    try {
+        await apiRequest(`/assignments/${assignmentId}/subtasks`, {
+            method: "POST",
+            body: JSON.stringify({ student_id: Number(studentId), title })
+        });
+        inputEl.value = "";
+        await refreshAssignmentsArea();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function updateSubtask(subtaskId, updates) {
+    try {
+        await apiRequest(`/subtasks/${subtaskId}`, {
+            method: "PUT",
+            body: JSON.stringify({ student_id: Number(studentId), ...updates })
+        });
+        await refreshAssignmentsArea();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function deleteSubtask(subtaskId) {
+    try {
+        await apiRequest(`/subtasks/${subtaskId}?student_id=${studentId}`, { method: "DELETE" });
+        await refreshAssignmentsArea();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function refreshDocumentsArea() {
+    await Promise.all([loadFolders(), loadDocuments(), loadOverview()]);
+}
+
+async function refreshAssignmentsArea() {
+    await Promise.all([loadAssignments(), loadOverview()]);
+}
+
+async function init() {
+    try {
+        await Promise.all([loadFolders(), loadDocuments(), loadAssignments(), loadOverview()]);
+    } catch (err) {
+        showToast("Failed to connect to backend: " + err.message);
+    }
+}
+
+init();
+</script>
+</body>
+</html>

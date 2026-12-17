@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNORA | Create Account</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            color: white;
+            background:
+                radial-gradient(circle at 20% 20%, #302044, transparent 40%),
+                radial-gradient(circle at 80% 80%, #25153b, transparent 40%),
+                #0c0a14;
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 450px;
+            padding: 38px;
+            background: rgba(35, 25, 49, 0.8);
+            border: 1px solid #49345e;
+            border-radius: 22px;
+            box-shadow: 0 20px 70px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 38px;
+            letter-spacing: 7px;
+            color: #c5a5ff;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #a99bbd;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 8px;
+        }
+
+        h2 {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            color: #aaa1ba;
+            text-align: center;
+            font-size: 13px;
+            margin: 10px 0 27px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #ded5eb;
+        }
+
+        .field {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 18px;
+            background: #100d18;
+            border: 1px solid #49345e;
+            border-radius: 10px;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .field:focus {
+            border-color: #b48aff;
+            box-shadow: 0 0 12px #a77ae833;
+        }
+
+        .field::placeholder {
+            color: #81768f;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            background: linear-gradient(90deg, #8655c7, #a27ae8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px #8655c755;
+        }
+
+        #message {
+            text-align: center;
+            color: #c5a5ff;
+            font-size: 13px;
+            margin-top: 14px;
+        }
+
+        .login-link {
+            text-align: center;
+            color: #aaa1ba;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .login-link a {
+            color: #bd99ff;
+            text-decoration: none;
+        }
+
+        .footer {
+            text-align: center;
+            color: #81768f;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 480px) {
+            .register-box {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="register-box">
+
+        <h1 class="logo">UNORA</h1>
+        <p class="tagline">YOUR STUDENT COMPANION</p>
+
+        <h2>Create Your Account</h2>
+
+        <p class="subtitle">
+            Start your journey towards an organized student life.
+        </p>
+
+        <form id="registerForm">
+
+            <label for="name">Full Name</label>
+            <input class="field" type="text" id="name"
+                placeholder="Enter your full name" required>
+
+            <label for="email">Gmail ID</label>
+            <input class="field" type="email" id="email"
+                placeholder="Enter your email address" required>
+
+            <label for="phone">Phone Number</label>
+            <input class="field" type="tel" id="phone"
+                placeholder="Enter your phone number"
+                pattern="[0-9]{10}" required>
+
+            <label for="password">Password</label>
+            <input class="field" type="password" id="password"
+                placeholder="Create a password" minlength="8" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input class="field" type="password" id="confirmPassword"
+                placeholder="Re-enter your password" required>
+
+            <button type="submit">Create Account →</button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Sign In</a>
+        </p>
+
+        <p class="footer">
+            Stay organized. Stay ahead. ✦
+        </p>
+
+    </main>
+
+  <script>
+
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        message.textContent = "Passwords do not match!";
+        return;
+    }
+
+    const student = { name, email, phone, password };
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/api/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(student)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            message.textContent = result.message || "Registration successful!";
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 1000);
+        } else {
+            message.textContent = result.message || "Registration failed!";
+        }
+
+    } catch (error) {
+        message.textContent = "Backend connection failed!";
+    }
+});
+
+</script>
+
+</body>
+</html>

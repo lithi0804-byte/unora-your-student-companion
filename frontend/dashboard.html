@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNORA | Home</title>
+
+  <!-- 1. Full Bootstrap CSS Link -->
+  <link href="https://jsdelivr.net" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0c0a14;
+    color: white;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: #191323;
+    padding: 30px 20px;
+    border-right: 1px solid #352644;
+    position: fixed;
+    height: 100vh;
+    top: 0;
+    left: 0;
+}
+
+.logo {
+    color: #c5a5ff;
+    font-size: 30px;
+    letter-spacing: 5px;
+}
+
+.tagline {
+    color: #9586a8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    margin-bottom: 45px;
+}
+
+.menu a {
+    display: block;
+    padding: 15px;
+    margin: 10px 0;
+    color: #c5b9d5;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #38264e;
+    color: #c5a5ff;
+}
+
+.logout {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+}
+
+.logout a {
+    color: #d49bba;
+    text-decoration: none;
+    padding: 12px;
+    display: block;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    padding: 35px 40px;
+}
+
+/* TOP BAR */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar h2 {
+    font-size: 34px;
+}
+
+.profile {
+    background: #291d38;
+    padding: 15px 25px;
+    border-radius: 30px;
+    color: #c5a5ff;
+    font-size: 17px;
+}
+
+/* WELCOME */
+
+.welcome {
+    padding: 45px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #392451, #21152f, #171020);
+    border: 1px solid #49345e;
+    margin-bottom: 40px;
+}
+
+.welcome h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.welcome h1 span {
+    color: #c5a5ff;
+}
+
+.welcome p {
+    color: #b7a9c8;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* WORKSPACE */
+
+.section-title {
+    margin-bottom: 22px;
+    font-size: 23px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.card {
+    padding: 28px;
+    background: #191323;
+    border: 1px solid #352644;
+    border-radius: 17px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #a77ae8;
+}
+
+.icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.card h3 {
+    color: #c5a5ff;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aaa1ba;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #bd99ff;
+    text-decoration: none;
+}
+
+/* QUOTE */
+
+.quote {
+    margin-top: 35px;
+    padding: 28px;
+    text-align: center;
+    color: #bca3d8;
+    background: #191323;
+    border-radius: 15px;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    .tagline {
+        display: none;
+    }
+
+    .menu a {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .menu a:first-letter {
+        font-size: 20px;
+    }
+
+    .logout {
+        left: 5px;
+        right: 5px;
+    }
+
+    .logout a {
+        font-size: 11px;
+        padding: 5px;
+    }
+
+    .main {
+        margin-left: 75px;
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .welcome h1 {
+        font-size: 26px;
+    }
+
+    .topbar h2 {
+        font-size: 25px;
+    }
+
+    .profile {
+        padding: 10px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <button class="btn btn-primary" onclick="toggleMenu()">☰</button>
+
+    <h1 class="logo">UNORA.</h1>
+
+    <p class="tagline">YOUR STUDENT COMPANION</p>
+
+    <nav class="menu">
+
+        <a href="dashboard.html" class="active">🏠 Home</a>
+
+        <a href="deadlines.html">📅 Deadlines</a>
+
+        <a href="documents.html">📁 Documents</a>
+
+        <a href="projects.html">🚀 Projects</a>
+
+        <a href="career.html">🎯 Career</a>
+
+    </nav>
+
+    <div class="logout">
+        <a href="#" onclick="logout()">↪ Logout</a>
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <div class="topbar">
+
+        <h2>Home</h2>
+
+        <div class="profile">
+            👤 <span id="profileName">Student</span>
+        </div>
+
+    </div>
+
+    <!-- PERSONALIZED WELCOME -->
+
+    <section class="welcome">
+
+        <h1>
+            Hello, <span id="studentName">Student</span>! ✨
+        </h1>
+
+        <p>
+            Welcome to your personal space.
+            Let's make today productive!
+        </p>
+
+        <p>
+            Your academics, projects and future goals
+            are all waiting for you here.
+        </p>
+
+    </section>
+
+    <!-- WORKSPACE -->
+
+    <h2 class="section-title">Your Workspace</h2>
+
+    <section class="cards">
+
+        <div class="card">
+
+            <div class="icon">📅</div>
+
+            <h3>Deadlines</h3>
+
+            <p>
+                Keep track of assignments, exams
+                and upcoming important dates.
+            </p>
+
+            <a href="deadlines.html">Manage Deadlines →</a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">📁</div>
+
+            <h3>My Documents</h3>
+
+            <p>
+                Organize your notes, certificates
+                and academic documents.
+            </p>
+
+            <a href="documents.html">View Documents →</a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">🚀</div>
+
+            <h3>My Projects</h3>
+
+            <p>
+                Manage your projects, tasks
+                and monitor your progress.
+            </p>
+
+            <a href="projects.html">Explore Projects →</a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">🎯</div>
+
+            <h3>Career Progress</h3>
+
+            <p>
+                Track your skills, certifications
+                and future career goals.
+            </p>
+
+            <a href="career.html">Explore Career →</a>
+
+        </div>
+
+    </section>
+
+    <div class="quote">
+        ✨ Stay organized. Stay focused. Keep growing.
+        <br><br>
+        Your journey, your progress, your UNORA.
+    </div>
+
+</main>
+
+<script>
+
+// GET LOGGED-IN STUDENT NAME
+
+const name = localStorage.getItem("studentName");
+
+if (!name) {
+
+    window.location.href = "login.html";
+
+} else {
+
+    document.getElementById("studentName").textContent = name;
+
+    document.getElementById("profileName").textContent = name;
+
+}
+
+// LOGOUT
+
+function logout() {
+
+    localStorage.removeItem("studentName");
+
+    window.location.href = "login.html";
+
+}
+
+</script>
+
+</body>
+</html>

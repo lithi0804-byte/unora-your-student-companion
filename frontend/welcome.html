@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNORA | Your Student Companion</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #0c0a14;
+            color: white;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            border-bottom: 1px solid #292138;
+        }
+
+        .logo {
+            font-size: 30px;
+            letter-spacing: 5px;
+            color: #c5a5ff;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #c5a5ff;
+            text-decoration: none;
+            border: 1px solid #7957a8;
+            padding: 11px 22px;
+            border-radius: 25px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            text-align: center;
+            padding: 110px 20px 85px;
+            background: radial-gradient(
+                circle at center,
+                #302044 0%,
+                #171020 45%,
+                #0c0a14 80%
+            );
+        }
+
+        .tag {
+            color: #bd99ff;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(65px, 12vw, 115px);
+            letter-spacing: 12px;
+            color: white;
+            text-shadow: 0 0 35px #8959c9;
+        }
+
+        .hero h1 span {
+            color: #b58aff;
+        }
+
+        .hero h2 {
+            font-size: 26px;
+            margin: 15px 0;
+            color: #d7c6f5;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            max-width: 650px;
+            margin: 20px auto;
+            color: #aaa1ba;
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        .start-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 16px 38px;
+            background: linear-gradient(90deg, #8655c7, #a27ae8);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px #8655c755;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .features h2 span {
+            color: #b58aff;
+        }
+
+        .features-intro {
+            color: #968ca5;
+            margin-bottom: 40px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: #191323;
+            border: 1px solid #352644;
+            padding: 32px 22px;
+            border-radius: 16px;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: #a77ae8;
+            background: #21182f;
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            color: #c5a5ff;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #aaa1ba;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* BOTTOM SECTION */
+
+        .bottom {
+            text-align: center;
+            padding: 65px 20px;
+            background: #171020;
+        }
+
+        .bottom h2 {
+            font-size: 29px;
+        }
+
+        .bottom p {
+            color: #aaa1ba;
+            margin-top: 15px;
+        }
+
+        footer {
+            padding: 22px;
+            text-align: center;
+            color: #81768f;
+            font-size: 12px;
+            border-top: 1px solid #30243f;
+        }
+
+        @media(max-width: 750px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding-top: 75px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 20px;
+            }
+
+            .hero h1 {
+                letter-spacing: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+        <div class="logo">UNORA.</div>
+        <a href="login.html">Login ↗</a>
+    </nav>
+
+
+    <!-- WELCOME SECTION -->
+
+    <section class="hero">
+
+        <p class="tag">YOUR STUDENT LIFE, SIMPLIFIED</p>
+
+        <h1>UN<span>O</span>RA</h1>
+
+        <h2>Your Student Companion.</h2>
+
+        <p class="hero-description">
+            College life comes with a lot to manage.
+            UNORA brings your academics, projects,
+            documents and career goals together
+            in one simple place.
+        </p>
+
+        <a href="login.html" class="start-btn">
+            Get Started →
+        </a>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features">
+
+        <h2>Meet your <span>new companion.</span></h2>
+
+        <p class="features-intro">
+            Everything you need to make student life easier.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>I can manage your deadlines.</h3>
+                <p>
+                    Keep track of assignments, exams
+                    and important academic dates
+                    without missing anything.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📁</div>
+                <h3>I can organize your documents.</h3>
+                <p>
+                    Keep your notes, certificates
+                    and academic files organized
+                    in one place.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>I can track your projects.</h3>
+                <p>
+                    Manage your projects, organize
+                    tasks and keep an eye on
+                    your progress.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>I can help track your career.</h3>
+                <p>
+                    Record your skills, certifications
+                    and career goals as you
+                    prepare for your future.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>I can keep you organized.</h3>
+                <p>
+                    Bring your important student
+                    activities together instead of
+                    managing everything separately.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💜</div>
+                <h3>I can grow with you.</h3>
+                <p>
+                    Track your achievements,
+                    celebrate your progress and
+                    stay focused on your goals.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM SECTION -->
+
+    <section class="bottom">
+
+        <h2>Your journey deserves a companion.</h2>
+
+        <p>
+            Start organizing your student life with UNORA.
+        </p>
+
+        <a href="login.html" class="start-btn">
+            Start Your Journey →
+        </a>
+
+    </section>
+
+
+    <footer>
+        © 2026 UNORA. Your Student Companion. All rights reserved.
+    </footer>
+
+</body>
+</html>

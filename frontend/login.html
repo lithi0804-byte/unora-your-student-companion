@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNORA | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            color: white;
+            background:
+                radial-gradient(circle at 20% 20%, #302044, transparent 40%),
+                radial-gradient(circle at 80% 80%, #25153b, transparent 40%),
+                #0c0a14;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 430px;
+            padding: 42px;
+            background: rgba(35, 25, 49, 0.75);
+            border: 1px solid #49345e;
+            border-radius: 22px;
+            box-shadow: 0 20px 70px rgba(0,0,0,0.4);
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 39px;
+            letter-spacing: 7px;
+            color: #c5a5ff;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #a99bbd;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 8px;
+        }
+
+        h2 {
+            margin-top: 38px;
+            font-size: 27px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #aaa1ba;
+            text-align: center;
+            font-size: 13px;
+            margin: 12px 0 30px;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            color: #ded5eb;
+        }
+
+        .field {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 22px;
+            background: #100d18;
+            border: 1px solid #49345e;
+            border-radius: 10px;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .field:focus {
+            border-color: #b48aff;
+            box-shadow: 0 0 12px #a77ae833;
+        }
+
+        .field::placeholder {
+            color: #81768f;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 27px;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #c5b9d5;
+        }
+
+        .remember input {
+            accent-color: #a77ae8;
+        }
+
+        a {
+            color: #bd99ff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #8655c7, #a27ae8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px #8655c755;
+        }
+
+        #message {
+            text-align: center;
+            color: #c5a5ff;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .signup {
+            text-align: center;
+            color: #aaa1ba;
+            font-size: 13px;
+            margin-top: 27px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #81768f;
+            font-size: 11px;
+            margin-top: 28px;
+        }
+
+        @media(max-width: 480px) {
+            .login-box {
+                padding: 30px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-box">
+
+        <h1 class="logo">UNORA</h1>
+        <p class="tagline">YOUR STUDENT COMPANION</p>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Your academic life, organized in one place.
+        </p>
+
+        <form id="loginForm">
+
+            <label class="field-label" for="identity">
+                Gmail ID or Phone Number
+            </label>
+
+            <input
+                class="field"
+                type="text"
+                id="identity"
+                placeholder="Enter your email or phone"
+                required
+            >
+
+            <label class="field-label" for="password">
+                Password
+            </label>
+
+            <input
+                class="field"
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <div class="options">
+
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <a href="#" id="forgot">Forgot password?</a>
+
+            </div>
+
+            <button type="submit">Sign In →</button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p class="signup">
+            Don't have an account?
+            <a href="register.html">Create Account</a>
+        </p>
+
+        <p class="footer">
+            Stay organized. Stay ahead. ✦
+        </p>
+
+    </main>
+
+    <script>
+       
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const student = {
+        identity: document.getElementById("identity").value.trim(),
+        password: document.getElementById("password").value
+    };
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(student)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+
+    localStorage.setItem("studentName", result.name);
+    localStorage.setItem("studentId", result.student_id);
+
+    window.location.href = "dashboard.html";
+
+} else {
+    message.textContent = result.message;
+}
+
+    } catch (error) {
+        message.textContent = "Backend connection failed!";
+    }
+});
+
+document.getElementById("forgot").addEventListener("click", function(event) {
+    event.preventDefault();
+    message.textContent = "Password recovery will be available soon.";
+});
+
+    </script>
+
+</body>
+</html>

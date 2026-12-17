@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNORA | Projects Workspace</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0c0a14;
+    background-image:
+        radial-gradient(circle at 12% 15%, rgba(134, 85, 199, 0.15), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(197, 165, 255, 0.1), transparent 36%);
+    color: #fff;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 235px;
+    height: 100vh;
+    position: fixed;
+    background: #191323;
+    border-right: 1px solid #352644;
+    padding: 28px 18px;
+}
+
+.logo {
+    color: #c5a5ff;
+    font-size: 29px;
+    letter-spacing: 4px;
+}
+
+.tagline {
+    color: #9586a8;
+    font-size: 10px;
+    margin: 8px 0 40px;
+}
+
+.menu a {
+    display: block;
+    padding: 14px;
+    margin: 9px 0;
+    text-decoration: none;
+    color: #c5b9d5;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #38264e;
+    color: #c5a5ff;
+}
+
+.logout {
+    position: absolute;
+    bottom: 25px;
+}
+
+.logout a {
+    color: #d49bba;
+    text-decoration: none;
+}
+
+.main {
+    margin-left: 235px;
+    padding: 32px;
+    max-width: 1650px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+}
+
+.topbar-sub {
+    color: #9586a8;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.profile {
+    background: #291d38;
+    color: #c5a5ff;
+    padding: 11px 18px;
+    border-radius: 25px;
+    border: 1px solid #3c2a52;
+    white-space: nowrap;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.primary {
+    background: linear-gradient(90deg, #8655c7, #a27ae8);
+    color: #fff;
+}
+
+.primary:hover {
+    opacity: 0.92;
+}
+
+.secondary {
+    background: #30213f;
+    color: #d4baff;
+}
+
+.secondary:hover {
+    background: #3e2b52;
+}
+
+.danger {
+    background: #51262e;
+    color: #ff9999;
+}
+
+.danger:hover {
+    background: #672f3a;
+}
+
+.btn-sm {
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+.panel {
+    background: rgba(25, 19, 35, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid #352644;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.panel-heading h2 {
+    font-size: 18px;
+    color: #efe7ff;
+}
+
+/* OVERVIEW STATS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: rgba(25, 19, 35, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid #352644;
+    border-radius: 15px;
+    padding: 18px;
+}
+
+.stat-card p {
+    color: #aaa1ba;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    margin-top: 10px;
+    font-size: 26px;
+    color: #c5a5ff;
+}
+
+/* TOOLBAR */
+.toolbar {
+    background: rgba(25, 19, 35, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid #352644;
+    border-radius: 15px;
+    padding: 16px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.toolbar input,
+.toolbar select {
+    margin: 0;
+}
+
+.toolbar input {
+    flex: 1 1 250px;
+}
+
+.toolbar select {
+    width: auto;
+    min-width: 155px;
+}
+
+/* PROJECT CARDS */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 18px;
+}
+
+.project-card {
+    background: rgba(25, 19, 35, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid #352644;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+}
+
+.project-card:hover {
+    transform: translateY(-3px);
+    border-color: #a27ae8;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.card-top h3 {
+    font-size: 18px;
+    color: #fff;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-cat {
+    background: #2f2045;
+    color: #c5a5ff;
+}
+
+.status-not-started { background: #2d2638; color: #b7aac9; }
+.status-in-progress { background: #3b2a58; color: #d5b8ff; }
+.status-on-hold { background: #4b3822; color: #ffcb80; }
+.status-completed { background: #1d4434; color: #83e6b1; }
+.status-open { background: #54252c; color: #ff9999; }
+.status-working { background: #4b3822; color: #ffcb80; }
+.status-resolved { background: #1d4434; color: #83e6b1; }
+
+.tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tech-pill {
+    background: #171022;
+    border: 1px solid #3b2b52;
+    color: #cbb6ec;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 12px;
+}
+
+.progress-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #c5b9d5;
+}
+
+.progress-track {
+    background: #352644;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8655c7, #c5a5ff);
+    width: 0;
+    transition: width 0.3s ease;
+}
+
+.card-dates {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: #9586a8;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #2c203b;
+}
+
+/* WORKSPACE TABS */
+.workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    background: #21182d;
+    color: #c5b9d5;
+    border: 1px solid #352644;
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 13px;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: #38264e;
+    color: #c5a5ff;
+    border-color: #8655c7;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+/* TWO COLUMN WORKSPACE */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 20px;
+}
+
+/* MILESTONE TIMELINE */
+.timeline {
+    border-left: 2px solid #4c346b;
+    padding-left: 18px;
+    margin-left: 8px;
+}
+
+.milestone-item {
+    position: relative;
+    background: #21182d;
+    border: 1px solid #352644;
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 12px;
+}
+
+.milestone-item::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 18px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #a27ae8;
+    border: 2px solid #0c0a14;
+}
+
+.milestone-item.completed::before {
+    background: #67dba0;
+}
+
+/* TASK CHECKLIST */
+.task-item {
+    background: #21182d;
+    border: 1px solid #352644;
+    border-left: 4px solid #8655c7;
+    border-radius: 11px;
+    padding: 13px;
+    margin-bottom: 10px;
+}
+
+.task-item.Urgent { border-left-color: #ff5555; }
+.task-item.High { border-left-color: #ff9a54; }
+.task-item.Medium { border-left-color: #d8c65c; }
+.task-item.Low { border-left-color: #5bcf91; }
+
+.task-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.task-check-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+}
+
+.task-check-wrap input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: #a27ae8;
+    cursor: pointer;
+}
+
+.task-done {
+    text-decoration: line-through;
+    color: #8a7ca1;
+}
+
+/* GITHUB GUIDE */
+.guide-step {
+    background: #21182d;
+    border: 1px solid #352644;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.guide-step summary {
+    padding: 13px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #efe7ff;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+}
+
+.guide-step summary:hover {
+    background: #2a1e3a;
+}
+
+.guide-body {
+    padding: 0 16px 14px;
+    color: #bfb3d1;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.code-block {
+    background: #100d18;
+    border: 1px solid #3b2a52;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: #d9c5ff;
+    white-space: pre-wrap;
+    position: relative;
+}
+
+/* JOURNAL, ISSUES, FILES, REMINDERS */
+.entry-card {
+    background: #21182d;
+    border: 1px solid #352644;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.entry-card h4 {
+    color: #c5a5ff;
+    margin-bottom: 6px;
+}
+
+.entry-card p {
+    font-size: 13px;
+    color: #cfc4e0;
+    margin-top: 6px;
+    white-space: pre-wrap;
+}
+
+.reminder-item {
+    background: #21182d;
+    border: 1px solid #352644;
+    border-left: 4px solid #c5a5ff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.reminder-item.overdue {
+    border-left-color: #ff6b6b;
+    background: #311a25;
+}
+
+.reminder-item.upcoming {
+    border-left-color: #ffae67;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px 12px;
+    margin: 6px 0 14px;
+    border: 1px solid #49345e;
+    border-radius: 8px;
+    background: #100d18;
+    color: white;
+    outline: none;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+label {
+    color: #c5b9d5;
+    font-size: 12px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.empty {
+    color: #9586a8;
+    text-align: center;
+    padding: 24px 12px;
+    font-size: 13px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 4, 10, 0.82);
+    backdrop-filter: blur(4px);
+    z-index: 25;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #191323;
+    border: 1px solid #62477c;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.modal-content.wide {
+    max-width: 860px;
+}
+
+.modal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.close {
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    padding: 2px 8px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.form-buttons button {
+    flex: 1;
+}
+
+.preview-box {
+    background: #100d18;
+    border: 1px solid #352644;
+    border-radius: 12px;
+    padding: 12px;
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-box iframe {
+    width: 100%;
+    height: 60vh;
+    border: none;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.preview-box img {
+    max-width: 100%;
+    max-height: 60vh;
+    border-radius: 8px;
+}
+
+.preview-box pre {
+    width: 100%;
+    max-height: 60vh;
+    overflow: auto;
+    white-space: pre-wrap;
+    color: #e4d8ff;
+    font-size: 13px;
+}
+
+.toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #2b1d3d;
+    border: 1px solid #8655c7;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    z-index: 35;
+    display: none;
+    font-size: 13px;
+}
+
+@media (max-width: 1050px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 750px) {
+    .sidebar { width: 70px; padding: 20px 7px; }
+    .logo { font-size: 15px; letter-spacing: 0; }
+    .tagline { display: none; }
+    .menu a { font-size: 0; text-align: center; padding: 12px 3px; }
+    .menu a:first-letter { font-size: 19px; }
+    .main { margin-left: 70px; padding: 16px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .topbar h1 { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <h1 class="logo">UNORA.</h1>
+    <p class="tagline">YOUR STUDENT COMPANION</p>
+
+    <nav class="menu">
+        <a href="dashboard.html">🏠 Home</a>
+        <a href="deadlines.html">📅 Deadlines</a>
+        <a href="documents.html">📁 Documents</a>
+        <a href="projects.html" class="active">🚀 Projects</a>
+        <a href="career.html">🎯 Career</a>
+    </nav>
+
+    <div class="logout">
+        <a href="#" onclick="logout()">↪ Logout</a>
+    </div>
+</aside>
+
+<main class="main">
+    <header class="topbar">
+        <div>
+            <h1>Project Tracker &amp; Dev Workspace</h1>
+            <p class="topbar-sub">Plan milestones, track tasks, log daily progress, and master GitHub workflows.</p>
+        </div>
+        <div class="profile">👤 <span id="profileName">Student</span></div>
+    </header>
+
+    <!-- DASHBOARD LIST VIEW -->
+    <section id="dashboardView">
+        <div class="stats-grid">
+            <div class="stat-card"><p>Total Projects</p><h2 id="statTotalProjects">0</h2></div>
+            <div class="stat-card"><p>In Progress</p><h2 id="statInProgress">0</h2></div>
+            <div class="stat-card"><p>Completed</p><h2 id="statCompleted">0</h2></div>
+            <div class="stat-card"><p>Average Progress</p><h2 id="statAvgProgress">0%</h2></div>
+        </div>
+
+        <div class="toolbar">
+            <input id="projectSearch" type="text" placeholder="🔍 Search projects by title, technology, or description...">
+            <select id="categoryFilter">
+                <option value="All">All Categories</option>
+                <option value="College Project">College Project</option>
+                <option value="Coding Project">Coding Project</option>
+                <option value="Personal Project">Personal Project</option>
+                <option value="Capstone">Capstone</option>
+            </select>
+            <select id="statusFilter">
+                <option value="All">All Statuses</option>
+                <option value="Not Started">Not Started</option>
+                <option value="In Progress">In Progress</option>
+                <option value="On Hold">On Hold</option>
+                <option value="Completed">Completed</option>
+            </select>
+            <button class="primary" onclick="openProjectModal()">+ New Project</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- PROJECT DETAIL WORKSPACE VIEW -->
+    <section id="workspaceView" style="display:none;">
+        <div class="panel">
+            <div class="workspace-header">
+                <div>
+                    <button class="secondary btn-sm" onclick="backToDashboard()" style="margin-bottom:10px;">← Back to All Projects</button>
+                    <h2 id="wsTitle" style="font-size:24px; color:#fff;"></h2>
+                    <p id="wsMeta" style="color:#aaa1ba; font-size:13px; margin-top:4px;"></p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <a id="wsGithubLink" href="#" target="_blank" class="secondary" style="text-decoration:none; display:none; padding:9px 14px; border-radius:8px; font-size:13px;">🔗 GitHub Repo</a>
+                    <button class="secondary" onclick="editCurrentProject()">Edit Project</button>
+                    <button class="danger" onclick="deleteCurrentProject()">Delete</button>
+                </div>
+            </div>
+
+            <div class="progress-row">
+                <span id="wsProgressLabel">0 of 0 tasks completed</span>
+                <strong id="wsProgressPct" style="color:#c5a5ff;">0%</strong>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="wsProgressBar"></div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('overview', this)">📌 Overview</button>
+            <button class="tab-btn" onclick="switchTab('tasks', this)">✅ Tasks &amp; Milestones</button>
+            <button class="tab-btn" onclick="switchTab('github', this)">🐙 GitHub Guide</button>
+            <button class="tab-btn" onclick="switchTab('journal', this)">📓 Development Journal</button>
+            <button class="tab-btn" onclick="switchTab('issues', this)">🐞 Issues</button>
+            <button class="tab-btn" onclick="switchTab('files', this)">📦 Project Files</button>
+            <button class="tab-btn" onclick="switchTab('reminders', this)">🔔 Reminders</button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div class="tab-pane active" id="tab-overview">
+            <div class="stats-grid">
+                <div class="stat-card"><p>Milestones</p><h2 id="ovMilestones">0 / 0</h2></div>
+                <div class="stat-card"><p>Tasks Completed</p><h2 id="ovTasks">0 / 0</h2></div>
+                <div class="stat-card"><p>Open Issues</p><h2 id="ovIssues">0</h2></div>
+                <div class="stat-card"><p>Project Files</p><h2 id="ovFiles">0</h2></div>
+            </div>
+            <div class="panel">
+                <div class="panel-heading"><h2>Project Summary</h2></div>
+                <p id="ovDescription" style="color:#d2c6e4; line-height:1.7; margin-bottom:14px;"></p>
+                <div class="tech-row" id="ovTechs" style="margin-bottom:14px;"></div>
+                <p id="ovDates" style="color:#9586a8; font-size:13px;"></p>
+            </div>
+        </div>
+
+        <!-- TAB 2: TASKS & MILESTONES -->
+        <div class="tab-pane" id="tab-tasks">
+            <div class="two-col">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>🏁 Milestones</h2>
+                        <button class="secondary btn-sm" onclick="openMilestoneModal()">+ Add Milestone</button>
+                    </div>
+                    <div class="timeline" id="milestonesList"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>✅ Project Tasks</h2>
+                        <button class="primary btn-sm" onclick="openTaskModal()">+ Add Task</button>
+                    </div>
+                    <div id="tasksList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: GITHUB GUIDE & NOTES -->
+        <div class="tab-pane" id="tab-github">
+            <div class="two-col">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>🎓 Beginner GitHub Guide</h2>
+                    </div>
+                    <div id="githubGuideContainer"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>📝 My GitHub Notes &amp; Checklist</h2>
+                    </div>
+                    <p style="font-size:12px; color:#9586a8; margin-bottom:12px;">
+                        Personal logbook saved in UNORA (does not fetch live GitHub API activity).
+                    </p>
+                    <form id="githubNotesForm">
+                        <label>Repository URL</label>
+                        <input id="ghRepoUrl" placeholder="https://github.com/username/project-repo">
+
+                        <div class="form-row">
+                            <div>
+                                <label>Branch Name</label>
+                                <input id="ghBranchName" placeholder="main">
+                            </div>
+                            <div>
+                                <label>Pull Request URL</label>
+                                <input id="ghPrUrl" placeholder="https://github.com/.../pull/1">
+                            </div>
+                        </div>
+
+                        <label>Last Commit Message</label>
+                        <input id="ghLastCommit" placeholder="feat: added project tracker API">
+
+                        <label>GitHub Workflow Checklist</label>
+                        <div id="ghChecklist" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0 14px;"></div>
+
+                        <label>Notes</label>
+                        <textarea id="ghNotes" placeholder="Commands, branch notes, deployment reminders..."></textarea>
+
+                        <button type="submit" class="primary">Save GitHub Notes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: DEVELOPMENT JOURNAL -->
+        <div class="tab-pane" id="tab-journal">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>📓 My Development Journal</h2>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                        <input id="journalSearch" type="text" placeholder="Search journal entries..." style="width:220px; margin:0;">
+                        <button class="primary" onclick="openJournalModal()">+ New Entry</button>
+                    </div>
+                </div>
+                <div id="journalList"></div>
+            </div>
+        </div>
+
+        <!-- TAB 5: PROJECT ISSUES -->
+        <div class="tab-pane" id="tab-issues">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>🐞 Project Issues &amp; Blockers</h2>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                        <select id="issueFilter" style="width:155px; margin:0;">
+                            <option value="All">All Issues</option>
+                            <option value="Open">Open</option>
+                            <option value="Working on it">Working on it</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                        <button class="primary" onclick="openIssueModal()">+ Log Issue</button>
+                    </div>
+                </div>
+                <div id="issuesList"></div>
+            </div>
+        </div>
+
+        <!-- TAB 6: PROJECT FILES -->
+        <div class="tab-pane" id="tab-files">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>📦 Project Files &amp; ZIP Vault</h2>
+                    <button class="primary" onclick="openFileModal()">+ Upload Files</button>
+                </div>
+                <div id="projectFilesList"></div>
+            </div>
+        </div>
+
+        <!-- TAB 7: REMINDERS -->
+        <div class="tab-pane" id="tab-reminders">
+            <div class="two-col">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>⏰ Active Project Alerts</h2>
+                    </div>
+                    <div id="liveAlertsList"></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>📧 Custom / Review Reminders</h2>
+                    </div>
+                    <form id="reminderForm" style="margin-bottom:16px;">
+                        <label>Reminder Title *</label>
+                        <input id="remTitle" required placeholder="e.g. Mentor Project Review">
+                        <div class="form-row">
+                            <div>
+                                <label>Type</label>
+                                <select id="remType">
+                                    <option>Review Date</option>
+                                    <option>Project Deadline</option>
+                                    <option>Milestone</option>
+                                    <option>Custom</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Remind Date &amp; Time *</label>
+                                <input type="datetime-local" id="remAt" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="primary">Schedule Reminder</button>
+                    </form>
+                    <div id="savedRemindersList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- PROJECT MODAL -->
+<div class="modal" id="projectModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2 id="projectModalTitle">New Project</h2>
+            <button class="close" onclick="closeModal('projectModal')">×</button>
+        </div>
+        <form id="projectForm">
+            <input type="hidden" id="projId">
+            <label>Project Title *</label>
+            <input id="projTitle" required placeholder="e.g. UNORA Academic Companion">
+
+            <label>Description</label>
+            <textarea id="projDesc" placeholder="What does this project do?"></textarea>
+
+            <div class="form-row">
+                <div>
+                    <label>Project Type</label>
+                    <select id="projCategory">
+                        <option>College Project</option>
+                        <option>Coding Project</option>
+                        <option>Personal Project</option>
+                        <option>Capstone</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Status</label>
+                    <select id="projStatus">
+                        <option>Not Started</option>
+                        <option>In Progress</option>
+                        <option>On Hold</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <label>Technologies Used (comma-separated)</label>
+            <input id="projTech" placeholder="Python, Flask, SQLite, HTML, CSS, JavaScript">
+
+            <div class="form-row">
+                <div>
+                    <label>Start Date</label>
+                    <input type="date" id="projStart">
+                </div>
+                <div>
+                    <label>Expected Completion Date</label>
+                    <input type="date" id="projDue">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div>
+                    <label>Project Review Date</label>
+                    <input type="date" id="projReview">
+                </div>
+                <div>
+                    <label>GitHub Repository URL</label>
+                    <input id="projGithub" placeholder="https://github.com/username/repo">
+                </div>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="primary">Save Project</button>
+                <button type="button" class="secondary" onclick="closeModal('projectModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MILESTONE MODAL -->
+<div class="modal" id="milestoneModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2 id="milestoneModalTitle">Add Milestone</h2>
+            <button class="close" onclick="closeModal('milestoneModal')">×</button>
+        </div>
+        <form id="milestoneForm">
+            <input type="hidden" id="msId">
+            <label>Milestone Title *</label>
+            <input id="msTitle" required placeholder="e.g. UI Design, Backend API, Testing">
+            <div class="form-row">
+                <div>
+                    <label>Status</label>
+                    <select id="msStatus">
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Target Date</label>
+                    <input type="date" id="msDue">
+                </div>
+            </div>
+            <div class="form-buttons">
+                <button type="submit" class="primary">Save Milestone</button>
+                <button type="button" class="secondary" onclick="closeModal('milestoneModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- TASK MODAL -->
+<div class="modal" id="taskModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2 id="taskModalTitle">Add Task</h2>
+            <button class="close" onclick="closeModal('taskModal')">×</button>
+        </div>
+        <form id="taskForm">
+            <input type="hidden" id="ptId">
+            <label>Task Title *</label>
+            <input id="ptTitle" required placeholder="e.g. Build REST API routes">
+            <label>Description</label>
+            <textarea id="ptDesc" placeholder="Task details..."></textarea>
+            <div class="form-row">
+                <div>
+                    <label>Milestone (optional)</label>
+                    <select id="ptMilestone"></select>
+                </div>
+                <div>
+                    <label>Priority</label>
+                    <select id="ptPriority">
+                        <option>Urgent</option>
+                        <option>High</option>
+                        <option selected>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div>
+                    <label>Status</label>
+                    <select id="ptStatus">
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Due Date</label>
+                    <input type="date" id="ptDue">
+                </div>
+            </div>
+            <div class="form-buttons">
+                <button type="submit" class="primary">Save Task</button>
+                <button type="button" class="secondary" onclick="closeModal('taskModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- JOURNAL MODAL -->
+<div class="modal" id="journalModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2 id="journalModalTitle">New Journal Entry</h2>
+            <button class="close" onclick="closeModal('journalModal')">×</button>
+        </div>
+        <form id="journalForm">
+            <input type="hidden" id="jnId">
+            <label>Date *</label>
+            <input type="date" id="jnDate" required>
+            <label>What I worked on today *</label>
+            <textarea id="jnWorked" required placeholder="Describe today's development work..."></textarea>
+            <label>What I completed</label>
+            <textarea id="jnCompleted" placeholder="Finished features or fixes..."></textarea>
+            <label>Problems encountered</label>
+            <textarea id="jnProblems" placeholder="Bugs, errors, or blockers..."></textarea>
+            <label>How I solved them</label>
+            <textarea id="jnSolutions" placeholder="Solutions or workarounds..."></textarea>
+            <label>What I will work on next</label>
+            <textarea id="jnNext" placeholder="Next session plan..."></textarea>
+            <div class="form-buttons">
+                <button type="submit" class="primary">Save Entry</button>
+                <button type="button" class="secondary" onclick="closeModal('journalModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ISSUE MODAL -->
+<div class="modal" id="issueModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2 id="issueModalTitle">Log Project Issue</h2>
+            <button class="close" onclick="closeModal('issueModal')">×</button>
+        </div>
+        <form id="issueForm">
+            <input type="hidden" id="isId">
+            <label>Issue Title *</label>
+            <input id="isTitle" required placeholder="e.g. CORS error on login request">
+            <label>Problem Description</label>
+            <textarea id="isDesc" placeholder="What is happening?"></textarea>
+            <label>Error Details</label>
+            <textarea id="isError" placeholder="Paste console or terminal traceback..."></textarea>
+            <label>Attempted Solutions</label>
+            <textarea id="isAttempted" placeholder="What have you tried so far?"></textarea>
+            <label>Current Status</label>
+            <select id="isStatus">
+                <option>Open</option>
+                <option>Working on it</option>
+                <option>Resolved</option>
+            </select>
+            <div class="form-buttons">
+                <button type="submit" class="primary">Save Issue</button>
+                <button type="button" class="secondary" onclick="closeModal('issueModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- FILE UPLOAD MODAL -->
+<div class="modal" id="fileModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2>Upload Project Files</h2>
+            <button class="close" onclick="closeModal('fileModal')">×</button>
+        </div>
+        <form id="fileUploadForm">
+            <label>Category</label>
+            <select id="pfCategory">
+                <option>Source Code ZIP</option>
+                <option>Project Report</option>
+                <option>PPT Presentation</option>
+                <option>Screenshot</option>
+                <option>Documentation</option>
+                <option>Related PDF</option>
+            </select>
+            <label>Select Files (ZIP, PDF, DOCX, PPTX, JPG, PNG, TXT, MD, Code • max 50 MB) *</label>
+            <input type="file" id="pfInput" multiple required>
+            <div class="form-buttons">
+                <button type="submit" class="primary">Upload</button>
+                <button type="button" class="secondary" onclick="closeModal('fileModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal" id="previewModal">
+    <div class="modal-content wide">
+        <div class="modal-heading">
+            <h2 id="previewTitle">File Preview</h2>
+            <button class="close" onclick="closeModal('previewModal')">×</button>
+        </div>
+        <div class="preview-box" id="previewBox"></div>
+        <div class="form-buttons" style="margin-top:14px;">
+            <button type="button" class="primary" id="previewDownloadBtn">⬇ Download</button>
+            <button type="button" class="secondary" onclick="closeModal('previewModal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "http://127.0.0.1:5000/api";
+const studentId = localStorage.getItem("studentId");
+const studentName = localStorage.getItem("studentName");
+
+if (!studentId || !studentName) {
+    window.location.href = "login.html";
+}
+document.getElementById("profileName").textContent = studentName || "Student";
+
+let projects = [];
+let currentProjectId = null;
+let workspaceData = null;
+
+const GITHUB_STEPS = [
+    ["1. Creating a GitHub account", "Go to github.com, click Sign up, enter your email, create a password, and verify your student email (you can also apply for the GitHub Student Developer Pack later).", ""],
+    ["2. Creating a new repository", "On GitHub, click '+' → New repository. Give it a short lowercase name (e.g. unora-project), choose Public or Private, and click Create repository.", ""],
+    ["3. Initializing Git in VS Code", "Open your project folder in VS Code, press Ctrl + ~ to open the terminal, and initialize Git.", "git init"],
+    ["4. Connecting a local project to GitHub", "Link your local repository to your GitHub remote URL.", "git remote add origin https://github.com/username/repo-name.git\ngit branch -M main"],
+    ["5. Creating a README.md file", "Create a README.md in your project root describing what your project does, how to install it, and how to run it.", "# My Project\nA short description of the project."],
+    ["6. Adding files", "Stage all new or modified files so Git tracks them for your next commit.", "git add ."],
+    ["7. Making commits", "Save a snapshot of your staged changes with a clear, short commit message.", "git commit -m \"feat: initial project setup\""],
+    ["8. Creating branches", "Create a new branch when working on a feature so main stays clean.", "git checkout -b feature/login-page"],
+    ["9. Pushing code", "Upload your local commits to GitHub.", "git push -u origin main\n# or for a feature branch:\ngit push -u origin feature/login-page"],
+    ["10. Creating Pull Requests", "On GitHub, open your repository and click 'Compare & pull request'. Add a title and summary of your changes, then click 'Create pull request'.", ""],
+    ["11. Merging Pull Requests", "Review your changed files on GitHub, click 'Merge pull request', then 'Confirm merge'. Afterwards, pull the updated main branch locally.", "git checkout main\ngit pull origin main"],
+    ["12. Resolving basic merge conflicts", "If Git says CONFLICT in a file, open the file in VS Code, choose Keep Current / Incoming / Both Changes, remove <<< === >>> markers, then stage and commit.", "git add .\ngit commit -m \"fix: resolve merge conflict\""]
+];
+
+const CHECKLIST_ITEMS = [
+    ["repo_created", "Repo created"],
+    ["git_init", "Git initialized"],
+    ["readme_added", "README.md added"],
+    ["first_commit", "First commit pushed"],
+    ["branch_used", "Feature branch used"],
+    ["pr_merged", "Pull Request merged"]
+];
+
+function logout() {
+    localStorage.removeItem("studentName");
+    localStorage.removeItem("studentId");
+    window.location.href = "login.html";
+}
+
+function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 2800);
+}
+
+function openModal(id) { document.getElementById(id).style.display = "flex"; }
+function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+async function apiRequest(url, options = {}) {
+    const isForm = options.body instanceof FormData;
+    const headers = isForm ? { ...(options.headers || {}) } : { "Content-Type": "application/json", ...(options.headers || {}) };
+    const resp = await fetch(API + url, { ...options, headers });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.message || "Request failed");
+    return data;
+}
+
+function statusClass(status) {
+    return "status-" + status.toLowerCase().replace(/\s+/g, "-");
+}
+
+/* =========================
+   DASHBOARD VIEW
+========================= */
+async function loadProjects() {
+    const q = document.getElementById("projectSearch").value.trim();
+    const cat = document.getElementById("categoryFilter").value;
+    const st = document.getElementById("statusFilter").value;
+    const params = new URLSearchParams({ student_id: studentId });
+    if (q) params.set("q", q);
+    if (cat !== "All") params.set("category", cat);
+    if (st !== "All") params.set("status", st);
+
+    projects = await apiRequest(`/projects?${params.toString()}`);
+    renderDashboard();
+}
+
+function renderDashboard() {
+    const total = projects.length;
+    const inProg = projects.filter(p => p.status === "In Progress").length;
+    const comp = projects.filter(p => p.status === "Completed").length;
+    const avg = total ? Math.round(projects.reduce((acc, p) => acc + p.progress, 0) / total) : 0;
+
+    document.getElementById("statTotalProjects").textContent = total;
+    document.getElementById("statInProgress").textContent = inProg;
+    document.getElementById("statCompleted").textContent = comp;
+    document.getElementById("statAvgProgress").textContent = `${avg}%`;
+
+    const grid = document.getElementById("projectsGrid");
+    grid.innerHTML = "";
+
+    if (!projects.length) {
+        grid.innerHTML = `<p class="empty" style="grid-column:1/-1;">No projects yet. Click "+ New Project" to create your first project workspace.</p>`;
+        return;
+    }
+
+    projects.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "project-card";
+        card.onclick = () => openWorkspace(p.id);
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+        top.innerHTML = `<div><h3>${escapeHtml(p.title)}</h3><span class="badge badge-cat" style="margin-top:6px;">${escapeHtml(p.category)}</span></div>
+                         <span class="badge ${statusClass(p.status)}">${escapeHtml(p.status)}</span>`;
+
+        const desc = document.createElement("p");
+        desc.style.fontSize = "13px";
+        desc.style.color = "#aaa1ba";
+        desc.textContent = p.description || "No description added.";
+
+        const techRow = document.createElement("div");
+        techRow.className = "tech-row";
+        (p.technologies || "").split(",").map(t => t.trim()).filter(Boolean).slice(0, 5).forEach(t => {
+            const pill = document.createElement("span");
+            pill.className = "tech-pill";
+            pill.textContent = t;
+            techRow.appendChild(pill);
+        });
+
+        const progWrap = document.createElement("div");
+        progWrap.innerHTML = `
+            <div class="progress-row">
+                <span>${p.completed_tasks}/${p.total_tasks} tasks</span>
+                <strong style="color:#c5a5ff;">${p.progress}%</strong>
+            </div>
+            <div class="progress-track" style="margin-top:6px;">
+                <div class="progress-fill" style="width:${p.progress}%"></div>
+            </div>
+        `;
+
+        const dates = document.createElement("div");
+        dates.className = "card-dates";
+        dates.innerHTML = `<span>Due: ${p.due_date || "Not set"}</span><span>Updated: ${(p.updated_at || "").slice(0, 10)}</span>`;
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const openBtn = document.createElement("button");
+        openBtn.className = "primary btn-sm";
+        openBtn.textContent = "Open Workspace →";
+        openBtn.onclick = (e) => { e.stopPropagation(); openWorkspace(p.id); };
+
+        const rightBtns = document.createElement("div");
+        rightBtns.style.display = "flex";
+        rightBtns.style.gap = "6px";
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "secondary btn-sm";
+        editBtn.textContent = "Edit";
+        editBtn.onclick = (e) => { e.stopPropagation(); openProjectModal(p); };
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "danger btn-sm";
+        delBtn.textContent = "Delete";
+        delBtn.onclick = (e) => { e.stopPropagation(); deleteProject(p.id); };
+
+        rightBtns.append(editBtn, delBtn);
+        actions.append(openBtn, rightBtns);
+
+        card.append(top, desc, techRow, progWrap, dates, actions);
+        grid.appendChild(card);
+    });
+}
+
+function escapeHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function openProjectModal(p = null) {
+    document.getElementById("projId").value = p ? p.id : "";
+    document.getElementById("projTitle").value = p ? p.title : "";
+    document.getElementById("projDesc").value = p ? p.description : "";
+    document.getElementById("projCategory").value = p ? p.category : "College Project";
+    document.getElementById("projStatus").value = p ? p.status : "Not Started";
+    document.getElementById("projTech").value = p ? p.technologies : "";
+    document.getElementById("projStart").value = p ? p.start_date : "";
+    document.getElementById("projDue").value = p ? p.due_date : "";
+    document.getElementById("projReview").value = p ? p.review_date : "";
+    document.getElementById("projGithub").value = p ? p.github_url : "";
+    document.getElementById("projectModalTitle").textContent = p ? "Edit Project" : "New Project";
+    openModal("projectModal");
+}
+
+document.getElementById("projectForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("projId").value;
+    const payload = {
+        student_id: Number(studentId),
+        title: document.getElementById("projTitle").value.trim(),
+        description: document.getElementById("projDesc").value.trim(),
+        category: document.getElementById("projCategory").value,
+        status: document.getElementById("projStatus").value,
+        technologies: document.getElementById("projTech").value.trim(),
+        start_date: document.getElementById("projStart").value,
+        due_date: document.getElementById("projDue").value,
+        review_date: document.getElementById("projReview").value,
+        github_url: document.getElementById("projGithub").value.trim()
+    };
+
+    try {
+        if (id) {
+            await apiRequest(`/projects/${id}`, { method: "PUT", body: JSON.stringify(payload) });
+            showToast("Project updated");
+        } else {
+            await apiRequest("/projects", { method: "POST", body: JSON.stringify(payload) });
+            showToast("Project created");
+        }
+        closeModal("projectModal");
+        await loadProjects();
+        if (currentProjectId) await openWorkspace(currentProjectId);
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+async function deleteProject(id) {
+    if (!confirm("Delete this project and all its tasks, journal entries, issues, and files?")) return;
+    try {
+        await apiRequest(`/projects/${id}?student_id=${studentId}`, { method: "DELETE" });
+        showToast("Project deleted");
+        if (currentProjectId === id) backToDashboard();
+        await loadProjects();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+/* =========================
+   WORKSPACE VIEW
+========================= */
+async function openWorkspace(projectId) {
+    currentProjectId = projectId;
+    workspaceData = await apiRequest(`/projects/${projectId}?student_id=${studentId}`);
+    document.getElementById("dashboardView").style.display = "none";
+    document.getElementById("workspaceView").style.display = "block";
+    renderWorkspace();
+}
+
+function backToDashboard() {
+    currentProjectId = null;
+    document.getElementById("workspaceView").style.display = "none";
+    document.getElementById("dashboardView").style.display = "block";
+    loadProjects();
+}
+
+function switchTab(tabName, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(`tab-${tabName}`).classList.add("active");
+}
+
+function editCurrentProject() {
+    if (workspaceData) openProjectModal(workspaceData.project);
+}
+
+function deleteCurrentProject() {
+    if (workspaceData) deleteProject(workspaceData.project.id);
+}
+
+function renderWorkspace() {
+    const p = workspaceData.project;
+    document.getElementById("wsTitle").textContent = p.title;
+    document.getElementById("wsMeta").textContent = `${p.category} • ${p.status} • Due: ${p.due_date || "Not set"}`;
+    document.getElementById("wsProgressLabel").textContent = `${p.completed_tasks} of ${p.total_tasks} tasks completed`;
+    document.getElementById("wsProgressPct").textContent = `${p.progress}%`;
+    document.getElementById("wsProgressBar").style.width = `${p.progress}%`;
+
+    const ghLink = document.getElementById("wsGithubLink");
+    if (p.github_url) {
+        ghLink.href = p.github_url;
+        ghLink.style.display = "inline-block";
+    } else {
+        ghLink.style.display = "none";
+    }
+
+    // Overview Tab
+    document.getElementById("ovMilestones").textContent = `${p.completed_milestones} / ${p.total_milestones}`;
+    document.getElementById("ovTasks").textContent = `${p.completed_tasks} / ${p.total_tasks}`;
+    document.getElementById("ovIssues").textContent = p.open_issues;
+    document.getElementById("ovFiles").textContent = p.file_count;
+    document.getElementById("ovDescription").textContent = p.description || "No description provided.";
+    document.getElementById("ovDates").textContent = `Start: ${p.start_date || "-"} • Due: ${p.due_date || "-"} • Review: ${p.review_date || "-"}`;
+
+    const ovTechs = document.getElementById("ovTechs");
+    ovTechs.innerHTML = "";
+    (p.technologies || "").split(",").map(t => t.trim()).filter(Boolean).forEach(t => {
+        const pill = document.createElement("span");
+        pill.className = "tech-pill";
+        pill.textContent = t;
+        ovTechs.appendChild(pill);
+    });
+
+    renderMilestones();
+    renderTasks();
+    renderGithubNotes();
+    renderJournal();
+    renderIssues();
+    renderProjectFiles();
+    renderReminders();
+}
+
+/* MILESTONES & TASKS */
+function renderMilestones() {
+    const list = document.getElementById("milestonesList");
+    list.innerHTML = "";
+    const ms = workspaceData.milestones;
+    if (!ms.length) {
+        list.innerHTML = `<p class="empty">No milestones yet. Add milestones like Planning, UI Design, Backend...</p>`;
+        return;
+    }
+    ms.forEach(m => {
+        const div = document.createElement("div");
+        div.className = `milestone-item ${m.status === "Completed" ? "completed" : ""}`;
+        div.innerHTML = `
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                <strong>${escapeHtml(m.title)}</strong>
+                <span class="badge ${statusClass(m.status)}">${escapeHtml(m.status)}</span>
+            </div>
+            <p style="font-size:11px; color:#9586a8; margin-top:5px;">Target: ${m.due_date || "Not set"}</p>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+                <button class="secondary btn-sm" onclick='openMilestoneModal(${JSON.stringify(m)})'>Edit</button>
+                <button class="danger btn-sm" onclick="deleteMilestone(${m.id})">Delete</button>
+            </div>
+        `;
+        list.appendChild(div);
+    });
+}
+
+function openMilestoneModal(m = null) {
+    document.getElementById("msId").value = m ? m.id : "";
+    document.getElementById("msTitle").value = m ? m.title : "";
+    document.getElementById("msStatus").value = m ? m.status : "Pending";
+    document.getElementById("msDue").value = m ? m.due_date : "";
+    document.getElementById("milestoneModalTitle").textContent = m ? "Edit Milestone" : "Add Milestone";
+    openModal("milestoneModal");
+}
+
+document.getElementById("milestoneForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("msId").value;
+    const payload = {
+        student_id: Number(studentId),
+        title: document.getElementById("msTitle").value.trim(),
+        status: document.getElementById("msStatus").value,
+        due_date: document.getElementById("msDue").value
+    };
+    try {
+        if (id) {
+            await apiRequest(`/project-milestones/${id}`, { method: "PUT", body: JSON.stringify(payload) });
+        } else {
+            await apiRequest(`/projects/${currentProjectId}/milestones`, { method: "POST", body: JSON.stringify(payload) });
+        }
+        closeModal("milestoneModal");
+        await openWorkspace(currentProjectId);
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+async function deleteMilestone(id) {
+    if (!confirm("Delete this milestone?")) return;
+    await apiRequest(`/project-milestones/${id}?student_id=${studentId}`, { method: "DELETE" });
+    await openWorkspace(currentProjectId);
+}
+
+function renderTasks() {
+    const list = document.getElementById("tasksList");
+    list.innerHTML = "";
+    const tasks = workspaceData.tasks;
+    if (!tasks.length) {
+        list.innerHTML = `<p class="empty">No tasks yet. Add tasks to automatically track completion %.</p>`;
+        return;
+    }
+    const msMap = Object.fromEntries(workspaceData.milestones.map(m => [m.id, m.title]));
+    tasks.forEach(t => {
+        const div = document.createElement("div");
+        div.className = `task-item ${t.priority}`;
+
+        const top = document.createElement("div");
+        top.className = "task-top";
+
+        const left = document.createElement("div");
+        left.className = "task-check-wrap";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = t.status === "Completed";
+        cb.onchange = () => toggleTaskDone(t.id, cb.checked);
+
+        const textWrap = document.createElement("div");
+        const title = document.createElement("div");
+        title.style.fontWeight = "600";
+        if (t.status === "Completed") title.className = "task-done";
+        title.textContent = t.title;
+
+        const meta = document.createElement("div");
+        meta.style.fontSize = "11px";
+        meta.style.color = "#aaa1ba";
+        meta.style.marginTop = "4px";
+        meta.textContent = `${t.priority} • ${t.status}` +
+            (t.milestone_id && msMap[t.milestone_id] ? ` • ${msMap[t.milestone_id]}` : "") +
+            (t.due_date ? ` • Due: ${t.due_date}` : "");
+
+        textWrap.append(title, meta);
+        if (t.description) {
+            const d = document.createElement("div");
+            d.style.fontSize = "12px";
+            d.style.color = "#9586a8";
+            d.style.marginTop = "4px";
+            d.textContent = t.description;
+            textWrap.appendChild(d);
+        }
+        left.append(cb, textWrap);
+
+        const btns = document.createElement("div");
+        btns.style.display = "flex";
+        btns.style.gap = "6px";
+        const editB = document.createElement("button");
+        editB.className = "secondary btn-sm";
+        editB.textContent = "Edit";
+        editB.onclick = () => openTaskModal(t);
+        const delB = document.createElement("button");
+        delB.className = "danger btn-sm";
+        delB.textContent = "Delete";
+        delB.onclick = () => deleteTask(t.id);
+        btns.append(editB, delB);
+
+        top.append(left, btns);
+        div.appendChild(top);
+        list.appendChild(div);
+    });
+}
+
+function openTaskModal(t = null) {
+    const msSelect = document.getElementById("ptMilestone");
+    msSelect.innerHTML = `<option value="">No Milestone</option>`;
+    workspaceData.milestones.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = m.title;
+        msSelect.appendChild(opt);
+    });
+
+    document.getElementById("ptId").value = t ? t.id : "";
+    document.getElementById("ptTitle").value = t ? t.title : "";
+    document.getElementById("ptDesc").value = t ? t.description : "";
+    msSelect.value = t && t.milestone_id ? String(t.milestone_id) : "";
+    document.getElementById("ptPriority").value = t ? t.priority : "Medium";
+    document.getElementById("ptStatus").value = t ? t.status : "Pending";
+    document.getElementById("ptDue").value = t ? t.due_date : "";
+    document.getElementById("taskModalTitle").textContent = t ? "Edit Task" : "Add Task";
+    openModal("taskModal");
+}
+
+document.getElementById("taskForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("ptId").value;
+    const msVal = document.getElementById("ptMilestone").value;
+    const payload = {
+        student_id: Number(studentId),
+        title: document.getElementById("ptTitle").value.trim(),
+        description: document.getElementById("ptDesc").value.trim(),
+        milestone_id: msVal ? Number(msVal) : null,
+        priority: document.getElementById("ptPriority").value,
+        status: document.getElementById("ptStatus").value,
+        due_date: document.getElementById("ptDue").value
+    };
+    try {
+        if (id) {
+            await apiRequest(`/project-tasks/${id}`, { method: "PUT", body: JSON.stringify(payload) });
+        } else {
+            await apiRequest(`/projects/${currentProjectId}/tasks`, { method: "POST", body: JSON.stringify(payload) });
+        }
+        closeModal("taskModal");
+        await openWorkspace(currentProjectId);
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+async function toggleTaskDone(taskId, isDone) {
+    await apiRequest(`/project-tasks/${taskId}`, {
+        method: "PUT",
+        body: JSON.stringify({ student_id: Number(studentId), status: isDone ? "Completed" : "Pending" })
+    });
+    await openWorkspace(currentProjectId);
+}
+
+async function deleteTask(taskId) {
+    if (!confirm("Delete this task?")) return;
+    await apiRequest(`/project-tasks/${taskId}?student_id=${studentId}`, { method: "DELETE" });
+    await openWorkspace(currentProjectId);
+}
+
+/* GITHUB GUIDE & NOTES */
+function renderGithubGuide() {
+    const container = document.getElementById("githubGuideContainer");
+    container.innerHTML = "";
+    GITHUB_STEPS.forEach(([title, desc, cmd]) => {
+        const det = document.createElement("details");
+        det.className = "guide-step";
+        det.innerHTML = `<summary><span>${escapeHtml(title)}</span><span>▾</span></summary>
+            <div class="guide-body">
+                <p>${escapeHtml(desc)}</p>
+                ${cmd ? `<pre class="code-block">${escapeHtml(cmd)}</pre>` : ""}
+            </div>`;
+        container.appendChild(det);
+    });
+}
+
+function renderGithubNotes() {
+    const gh = workspaceData.github_notes || {};
+    document.getElementById("ghRepoUrl").value = gh.repo_url || "";
+    document.getElementById("ghBranchName").value = gh.branch_name || "main";
+    document.getElementById("ghLastCommit").value = gh.last_commit || "";
+    document.getElementById("ghPrUrl").value = gh.pr_url || "";
+    document.getElementById("ghNotes").value = gh.notes || "";
+
+    let savedChecklist = {};
+    try { savedChecklist = JSON.parse(gh.checklist_json || "{}"); } catch {}
+
+    const box = document.getElementById("ghChecklist");
+    box.innerHTML = "";
+    CHECKLIST_ITEMS.forEach(([key, label]) => {
+        const lbl = document.createElement("label");
+        lbl.style.display = "flex";
+        lbl.style.alignItems = "center";
+        lbl.style.gap = "8px";
+        lbl.style.cursor = "pointer";
+        lbl.innerHTML = `<input type="checkbox" data-gh-key="${key}" ${savedChecklist[key] ? "checked" : ""} style="width:15px;height:15px;margin:0;accent-color:#a27ae8;"> <span>${label}</span>`;
+        box.appendChild(lbl);
+    });
+}
+
+document.getElementById("githubNotesForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const checklist = {};
+    document.querySelectorAll("#ghChecklist input[type='checkbox']").forEach(cb => {
+        checklist[cb.dataset.ghKey] = cb.checked;
+    });
+    await apiRequest(`/projects/${currentProjectId}/github`, {
+        method: "PUT",
+        body: JSON.stringify({
+            student_id: Number(studentId),
+            repo_url: document.getElementById("ghRepoUrl").value.trim(),
+            branch_name: document.getElementById("ghBranchName").value.trim(),
+            last_commit: document.getElementById("ghLastCommit").value.trim(),
+            pr_url: document.getElementById("ghPrUrl").value.trim(),
+            checklist,
+            notes: document.getElementById("ghNotes").value.trim()
+        })
+    });
+    showToast("GitHub notes saved");
+    await openWorkspace(currentProjectId);
+});
+
+/* JOURNAL */
+function renderJournal() {
+    const list = document.getElementById("journalList");
+    const q = document.getElementById("journalSearch").value.trim().toLowerCase();
+    const entries = (workspaceData.journal || []).filter(j =>
+        !q || [j.entry_date, j.worked_on, j.completed_today, j.problems, j.solutions, j.next_steps].some(v => (v || "").toLowerCase().includes(q))
+    );
+    list.innerHTML = "";
+    if (!entries.length) {
+        list.innerHTML = `<p class="empty">No journal entries found.</p>`;
+        return;
+    }
+    entries.forEach(j => {
+        const card = document.createElement("div");
+        card.className = "entry-card";
+        card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <h4>📅 ${escapeHtml(j.entry_date)}</h4>
+                <div style="display:flex; gap:6px;">
+                    <button class="secondary btn-sm" onclick='openJournalModal(${JSON.stringify(j)})'>Edit</button>
+                    <button class="danger btn-sm" onclick="deleteJournal(${j.id})">Delete</button>
+                </div>
+            </div>
+            <p><strong>Worked on:</strong> ${escapeHtml(j.worked_on)}</p>
+            ${j.completed_today ? `<p><strong>Completed:</strong> ${escapeHtml(j.completed_today)}</p>` : ""}
+            ${j.problems ? `<p><strong>Problems:</strong> ${escapeHtml(j.problems)}</p>` : ""}
+            ${j.solutions ? `<p><strong>Solved by:</strong> ${escapeHtml(j.solutions)}</p>` : ""}
+            ${j.next_steps ? `<p><strong>Next:</strong> ${escapeHtml(j.next_steps)}</p>` : ""}
+        `;
+        list.appendChild(card);
+    });
+}
+
+document.getElementById("journalSearch").addEventListener("input", renderJournal);
+
+function openJournalModal(j = null) {
+    document.getElementById("jnId").value = j ? j.id : "";
+    document.getElementById("jnDate").value = j ? j.entry_date : new Date().toISOString().slice(0, 10);
+    document.getElementById("jnWorked").value = j ? j.worked_on : "";
+    document.getElementById("jnCompleted").value = j ? j.completed_today : "";
+    document.getElementById("jnProblems").value = j ? j.problems : "";
+    document.getElementById("jnSolutions").value = j ? j.solutions : "";
+    document.getElementById("jnNext").value = j ? j.next_steps : "";
+    document.getElementById("journalModalTitle").textContent = j ? "Edit Journal Entry" : "New Journal Entry";
+    openModal("journalModal");
+}
+
+document.getElementById("journalForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("jnId").value;
+    const payload = {
+        student_id: Number(studentId),
+        entry_date: document.getElementById("jnDate").value,
+        worked_on: document.getElementById("jnWorked").value.trim(),
+        completed_today: document.getElementById("jnCompleted").value.trim(),
+        problems: document.getElementById("jnProblems").value.trim(),
+        solutions: document.getElementById("jnSolutions").value.trim(),
+        next_steps: document.getElementById("jnNext").value.trim()
+    };
+    if (id) {
+        await apiRequest(`/project-journal/${id}`, { method: "PUT", body: JSON.stringify(payload) });
+    } else {
+        await apiRequest(`/projects/${currentProjectId}/journal`, { method: "POST", body: JSON.stringify(payload) });
+    }
+    closeModal("journalModal");
+    showToast("Journal saved");
+    await openWorkspace(currentProjectId);
+});
+
+async function deleteJournal(id) {
+    if (!confirm("Delete this journal entry?")) return;
+    await apiRequest(`/project-journal/${id}?student_id=${studentId}`, { method: "DELETE" });
+    await openWorkspace(currentProjectId);
+}
+
+/* ISSUES */
+function renderIssues() {
+    const list = document.getElementById("issuesList");
+    const filter = document.getElementById("issueFilter").value;
+    const items = (workspaceData.issues || []).filter(i => filter === "All" || i.status === filter);
+    list.innerHTML = "";
+    if (!items.length) {
+        list.innerHTML = `<p class="empty">No issues logged.</p>`;
+        return;
+    }
+    items.forEach(i => {
+        const cls = i.status === "Open" ? "status-open" : i.status === "Working on it" ? "status-working" : "status-resolved";
+        const card = document.createElement("div");
+        card.className = "entry-card";
+        card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <h4>${escapeHtml(i.title)}</h4>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <span class="badge ${cls}">${escapeHtml(i.status)}</span>
+                    <button class="secondary btn-sm" onclick='openIssueModal(${JSON.stringify(i)})'>Edit</button>
+                    <button class="danger btn-sm" onclick="deleteIssue(${i.id})">Delete</button>
+                </div>
+            </div>
+            ${i.description ? `<p><strong>Description:</strong> ${escapeHtml(i.description)}</p>` : ""}
+            ${i.error_details ? `<pre class="code-block">${escapeHtml(i.error_details)}</pre>` : ""}
+            ${i.attempted_solutions ? `<p><strong>Attempted solutions:</strong> ${escapeHtml(i.attempted_solutions)}</p>` : ""}
+        `;
+        list.appendChild(card);
+    });
+}
+
+document.getElementById("issueFilter").addEventListener("change", renderIssues);
+
+function openIssueModal(i = null) {
+    document.getElementById("isId").value = i ? i.id : "";
+    document.getElementById("isTitle").value = i ? i.title : "";
+    document.getElementById("isDesc").value = i ? i.description : "";
+    document.getElementById("isError").value = i ? i.error_details : "";
+    document.getElementById("isAttempted").value = i ? i.attempted_solutions : "";
+    document.getElementById("isStatus").value = i ? i.status : "Open";
+    document.getElementById("issueModalTitle").textContent = i ? "Edit Issue" : "Log Project Issue";
+    openModal("issueModal");
+}
+
+document.getElementById("issueForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("isId").value;
+    const payload = {
+        student_id: Number(studentId),
+        title: document.getElementById("isTitle").value.trim(),
+        description: document.getElementById("isDesc").value.trim(),
+        error_details: document.getElementById("isError").value.trim(),
+        attempted_solutions: document.getElementById("isAttempted").value.trim(),
+        status: document.getElementById("isStatus").value
+    };
+    if (id) {
+        await apiRequest(`/project-issues/${id}`, { method: "PUT", body: JSON.stringify(payload) });
+    } else {
+        await apiRequest(`/projects/${currentProjectId}/issues`, { method: "POST", body: JSON.stringify(payload) });
+    }
+    closeModal("issueModal");
+    showToast("Issue saved");
+    await openWorkspace(currentProjectId);
+});
+
+async function deleteIssue(id) {
+    if (!confirm("Delete this issue?")) return;
+    await apiRequest(`/project-issues/${id}?student_id=${studentId}`, { method: "DELETE" });
+    await openWorkspace(currentProjectId);
+}
+
+/* PROJECT FILES */
+function openFileModal() {
+    document.getElementById("fileUploadForm").reset();
+    openModal("fileModal");
+}
+
+document.getElementById("fileUploadForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = document.getElementById("pfInput");
+    if (!input.files.length) return;
+    const fd = new FormData();
+    fd.append("student_id", studentId);
+    fd.append("category", document.getElementById("pfCategory").value);
+    [...input.files].forEach(f => fd.append("files", f));
+    try {
+        const res = await apiRequest(`/projects/${currentProjectId}/files`, { method: "POST", body: fd });
+        closeModal("fileModal");
+        showToast(res.message);
+        await openWorkspace(currentProjectId);
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+function renderProjectFiles() {
+    const list = document.getElementById("projectFilesList");
+    const files = workspaceData.files || [];
+    list.innerHTML = "";
+    if (!files.length) {
+        list.innerHTML = `<p class="empty">No project files uploaded yet. Upload ZIPs, reports, PPTs, or screenshots.</p>`;
+        return;
+    }
+    files.forEach(f => {
+        const row = document.createElement("div");
+        row.className = "entry-card";
+        row.style.display = "flex";
+        row.style.justifyContent = "space-between";
+        row.style.alignItems = "center";
+        row.style.flexWrap = "wrap";
+        row.style.gap = "10px";
+        row.innerHTML = `
+            <div>
+                <strong>${escapeHtml(f.original_name)}</strong>
+                <div style="font-size:12px; color:#9586a8; margin-top:4px;">${escapeHtml(f.category)} • .${escapeHtml(f.file_ext.toUpperCase())} • ${(f.file_size / 1024).toFixed(1)} KB</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="secondary btn-sm" onclick='previewProjectFile(${JSON.stringify(f)})'>Preview</button>
+                <button class="secondary btn-sm" onclick="downloadProjectFile(${f.id})">Download</button>
+                <button class="secondary btn-sm" onclick='renameProjectFile(${JSON.stringify(f)})'>Rename</button>
+                <button class="danger btn-sm" onclick="deleteProjectFile(${f.id})">Delete</button>
+            </div>
+        `;
+        list.appendChild(row);
+    });
+}
+
+function downloadProjectFile(id) {
+    window.open(`${API}/project-files/${id}/download?student_id=${studentId}`, "_blank");
+}
+
+async function previewProjectFile(f) {
+    const box = document.getElementById("previewBox");
+    document.getElementById("previewTitle").textContent = f.original_name;
+    document.getElementById("previewDownloadBtn").onclick = () => downloadProjectFile(f.id);
+    const url = `${API}/project-files/${f.id}/preview?student_id=${studentId}`;
+    const ext = (f.file_ext || "").toLowerCase();
+    box.innerHTML = "";
+
+    if (["jpg", "jpeg", "png"].includes(ext)) {
+        const img = document.createElement("img");
+        img.src = url;
+        box.appendChild(img);
+    } else if (ext === "pdf") {
+        const iframe = document.createElement("iframe");
+        iframe.src = url;
+        box.appendChild(iframe);
+    } else if (["txt", "md", "py", "js", "html", "css", "sql"].includes(ext)) {
+        const pre = document.createElement("pre");
+        const resp = await fetch(url);
+        pre.textContent = await resp.text();
+        box.appendChild(pre);
+    } else {
+        box.innerHTML = `<p style="color:#c5b9d5;">Direct browser preview is not supported for .${ext.toUpperCase()} files. Click Download to open it locally.</p>`;
+    }
+    openModal("previewModal");
+}
+
+async function renameProjectFile(f) {
+    const next = prompt("Enter new file name:", f.original_name);
+    if (!next || !next.trim()) return;
+    await apiRequest(`/project-files/${f.id}`, {
+        method: "PUT",
+        body: JSON.stringify({ student_id: Number(studentId), original_name: next.trim() })
+    });
+    await openWorkspace(currentProjectId);
+}
+
+async function deleteProjectFile(id) {
+    if (!confirm("Delete this project file?")) return;
+    await apiRequest(`/project-files/${id}?student_id=${studentId}`, { method: "DELETE" });
+    await openWorkspace(currentProjectId);
+}
+
+/* REMINDERS */
+function renderReminders() {
+    const liveBox = document.getElementById("liveAlertsList");
+    const savedBox = document.getElementById("savedRemindersList");
+    const { live_alerts = [], saved_reminders = [] } = workspaceData.reminders || {};
+
+    liveBox.innerHTML = "";
+    if (!live_alerts.length) {
+        liveBox.innerHTML = `<p class="empty">No urgent alerts right now. Great job staying on track!</p>`;
+    } else {
+        live_alerts.forEach(a => {
+            const div = document.createElement("div");
+            div.className = `reminder-item ${a.severity}`;
+            div.innerHTML = `<div><strong>${escapeHtml(a.kind)}</strong><p style="font-size:12px; color:#d8cce8; margin-top:4px;">${escapeHtml(a.title)}</p></div>
+                             <span style="font-size:11px; color:#aaa1ba;">${escapeHtml(a.due_date || "")}</span>`;
+            liveBox.appendChild(div);
+        });
+    }
+
+    savedBox.innerHTML = "";
+    if (!saved_reminders.length) {
+        savedBox.innerHTML = `<p class="empty">No custom reminders scheduled.</p>`;
+    } else {
+        saved_reminders.forEach(r => {
+            const div = document.createElement("div");
+            div.className = "reminder-item";
+            div.innerHTML = `<div><strong>${escapeHtml(r.title)}</strong><p style="font-size:12px; color:#aaa1ba; margin-top:4px;">${escapeHtml(r.reminder_type)} • ${escapeHtml(r.remind_at)} ${r.email_sent ? "• Email sent" : ""}</p></div>
+                             <button class="danger btn-sm" onclick="deleteReminder(${r.id})">Delete</button>`;
+            savedBox.appendChild(div);
+        });
+    }
+}
+
+document.getElementById("reminderForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    await apiRequest(`/projects/${currentProjectId}/reminders`, {
+        method: "POST",
+        body: JSON.stringify({
+            student_id: Number(studentId),
+            title: document.getElementById("remTitle").value.trim(),
+            reminder_type: document.getElementById("remType").value,
+            remind_at: document.getElementById("remAt").value
+        })
+    });
+    document.getElementById("reminderForm").reset();
+    showToast("Reminder scheduled");
+    await openWorkspace(currentProjectId);
+});
+
+async function deleteReminder(id) {
+    await apiRequest(`/project-reminders/${id}?student_id=${studentId}`, { method: "DELETE" });
+    await openWorkspace(currentProjectId);
+}
+
+document.getElementById("projectSearch").addEventListener("input", loadProjects);
+document.getElementById("categoryFilter").addEventListener("change", loadProjects);
+document.getElementById("statusFilter").addEventListener("change", loadProjects);
+
+renderGithubGuide();
+loadProjects();
+</script>
+</body>
+</html>

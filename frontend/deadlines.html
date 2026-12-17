@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>UNORA | Deadlines</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0c0a14;
+    color: #fff;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 235px;
+    height: 100vh;
+    position: fixed;
+    background: #191323;
+    border-right: 1px solid #352644;
+    padding: 28px 18px;
+}
+
+.logo {
+    color: #c5a5ff;
+    font-size: 29px;
+    letter-spacing: 4px;
+}
+
+.tagline {
+    color: #9586a8;
+    font-size: 10px;
+    margin: 8px 0 40px;
+}
+
+.menu a {
+    display: block;
+    padding: 14px;
+    margin: 9px 0;
+    text-decoration: none;
+    color: #c5b9d5;
+    border-radius: 9px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #38264e;
+    color: #c5a5ff;
+}
+
+.logout {
+    position: absolute;
+    bottom: 25px;
+}
+
+.logout a {
+    color: #d49bba;
+    text-decoration: none;
+}
+
+.main {
+    margin-left: 235px;
+    padding: 32px;
+    max-width: 1600px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    font-size: 30px;
+}
+
+.profile {
+    background: #291d38;
+    color: #c5a5ff;
+    padding: 12px 20px;
+    border-radius: 25px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat,
+.panel {
+    background: #191323;
+    border: 1px solid #352644;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.stat p {
+    color: #aaa1ba;
+    font-size: 13px;
+}
+
+.stat h2 {
+    margin-top: 12px;
+    font-size: 30px;
+}
+
+.red { color: #ff7777; }
+.orange { color: #ffae67; }
+.green { color: #67dba0; }
+.purple { color: #c5a5ff; }
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.9fr);
+    gap: 20px;
+}
+
+.panel {
+    margin-bottom: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.panel-heading h2 {
+    font-size: 19px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-weight: 600;
+}
+
+.primary {
+    background: linear-gradient(90deg, #8655c7, #a27ae8);
+    color: white;
+}
+
+.secondary {
+    background: #30213f;
+    color: #d4baff;
+}
+
+.danger {
+    background: #51262e;
+    color: #ff9999;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.calendar-nav button {
+    background: #30213f;
+    color: white;
+}
+
+#monthYear {
+    min-width: 150px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-top: 1px solid #352644;
+    border-left: 1px solid #352644;
+}
+
+.day-name,
+.day {
+    border-right: 1px solid #352644;
+    border-bottom: 1px solid #352644;
+    min-height: 90px;
+    padding: 9px;
+}
+
+.day-name {
+    min-height: auto;
+    text-align: center;
+    color: #a99bbd;
+    font-size: 12px;
+    background: #21182d;
+}
+
+.day {
+    cursor: pointer;
+    transition: .2s;
+}
+
+.day:hover {
+    background: #30213f;
+}
+
+.day.selected {
+    background: #38264e;
+    outline: 1px solid #b48aff;
+}
+
+.day.today {
+    border-top: 2px solid #b48aff;
+}
+
+.day-number {
+    font-size: 13px;
+}
+
+.day-count {
+    display: inline-block;
+    margin-top: 9px;
+    font-size: 10px;
+    color: #c5a5ff;
+    background: #38264e;
+    padding: 4px 6px;
+    border-radius: 5px;
+}
+
+.day.has-urgent {
+    background: #351c28;
+}
+
+.task {
+    padding: 16px;
+    background: #21182d;
+    border: 1px solid #352644;
+    border-left: 4px solid #9c76d5;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.task.urgent {
+    border-left-color: #ff5555;
+}
+
+.task.high {
+    border-left-color: #ff9a54;
+}
+
+.task.medium {
+    border-left-color: #d8c65c;
+}
+
+.task.low {
+    border-left-color: #5bcf91;
+}
+
+.task.overdue {
+    background: #351c28;
+}
+
+.task h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.task p {
+    font-size: 12px;
+    color: #aaa1ba;
+    margin-top: 5px;
+}
+
+.task-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 13px;
+}
+
+.task-actions button {
+    font-size: 11px;
+    padding: 7px 10px;
+}
+
+.priority {
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 15px;
+}
+
+.priority.Urgent {
+    background: #54252c;
+    color: #ff8888;
+}
+
+.priority.High {
+    background: #53321f;
+    color: #ffb078;
+}
+
+.priority.Medium {
+    background: #4a4322;
+    color: #eadb82;
+}
+
+.priority.Low {
+    background: #1d4434;
+    color: #83e6b1;
+}
+
+.status {
+    padding: 7px;
+    border-radius: 7px;
+    border: 1px solid #49345e;
+    background: #100d18;
+    color: white;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0 15px;
+    border: 1px solid #49345e;
+    border-radius: 8px;
+    background: #100d18;
+    color: white;
+    outline: none;
+}
+
+label {
+    color: #c5b9d5;
+    font-size: 12px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.empty {
+    color: #9586a8;
+    text-align: center;
+    padding: 30px;
+}
+
+.progress-track {
+    background: #352644;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #9c76d5;
+    width: 0;
+    transition: .3s;
+}
+
+.note-card {
+    background: #21182d;
+    border: 1px solid #352644;
+    padding: 13px;
+    border-radius: 9px;
+    margin-top: 10px;
+}
+
+.note-card h4 {
+    color: #c5a5ff;
+    margin-bottom: 7px;
+}
+
+.note-card p {
+    color: #aaa1ba;
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.note-card button {
+    margin-top: 10px;
+    margin-right: 5px;
+    font-size: 11px;
+}
+
+#notice {
+    display: none;
+    background: #492a35;
+    border: 1px solid #9c475a;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    color: #ffb3bd;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 510px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #191323;
+    border: 1px solid #62477c;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.modal-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.close {
+    background: transparent;
+    color: white;
+    font-size: 22px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.form-buttons button {
+    flex: 1;
+}
+
+#message {
+    color: #ff9999;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.unora-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #e9e2f5;
+    --bs-table-border-color: #352644;
+    --bs-table-hover-bg: #21182d;
+    --bs-table-hover-color: #ffffff;
+    font-size: 13px;
+}
+
+.unora-table thead th {
+    color: #c5a5ff;
+    font-weight: 600;
+    border-bottom: 2px solid #49345e;
+    white-space: nowrap;
+}
+
+.unora-table td {
+    vertical-align: middle;
+}
+
+@media(max-width: 950px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 7px;
+    }
+
+    .logo {
+        font-size: 15px;
+        letter-spacing: 0;
+    }
+
+    .tagline {
+        display: none;
+    }
+
+    .menu a {
+        font-size: 0;
+        text-align: center;
+        padding: 12px 3px;
+    }
+
+    .menu a:first-letter {
+        font-size: 19px;
+    }
+
+    .main {
+        margin-left: 70px;
+        padding: 16px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .day {
+        min-height: 65px;
+        padding: 5px;
+    }
+
+    .day-count {
+        font-size: 8px;
+        padding: 3px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .profile {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <h1 class="logo">UNORA.</h1>
+    <p class="tagline">YOUR STUDENT COMPANION</p>
+
+    <nav class="menu">
+        <a href="dashboard.html">🏠 Home</a>
+        <a href="deadlines.html" class="active">📅 Deadlines</a>
+        <a href="documents.html">📁 Documents</a>
+        <a href="projects.html">🚀 Projects</a>
+        <a href="career.html">🎯 Career</a>
+    </nav>
+
+    <div class="logout">
+        <a href="#" onclick="logout()">↪ Logout</a>
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <h1>Deadlines & Planner</h1>
+        <div class="profile">
+            👤 <span id="profileName">Student</span>
+        </div>
+    </header>
+
+    <div id="notice"></div>
+
+    <section class="stats">
+
+        <div class="stat">
+            <p>Due Today</p>
+            <h2 class="red" id="dueToday">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Upcoming</p>
+            <h2 class="orange" id="upcoming">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Completed</p>
+            <h2 class="green" id="completed">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Total Tasks</p>
+            <h2 class="purple" id="total">0</h2>
+        </div>
+
+    </section>
+
+    <section class="layout">
+
+        <div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h2>📅 Monthly Calendar</h2>
+
+                    <div class="calendar-nav">
+                        <button onclick="changeMonth(-1)">‹</button>
+                        <span id="monthYear"></span>
+                        <button onclick="changeMonth(1)">›</button>
+                    </div>
+
+                </div>
+
+                <div class="calendar" id="calendar"></div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h2 id="selectedDateTitle">My Deadlines</h2>
+
+                    <button class="primary" onclick="openTaskModal()">
+                        + Add Deadline
+                    </button>
+                </div>
+
+                <div id="taskList"></div>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h2>📊 Task Performance</h2>
+                </div>
+
+                <h2 id="percentage">0%</h2>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <p style="color:#aaa1ba;font-size:12px" id="progressText">
+                    0 of 0 tasks completed
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h2>📝 My Notepad</h2>
+                </div>
+
+                <label>Note title</label>
+                <input id="noteTitle" placeholder="Enter note title">
+
+                <label>Your notes</label>
+                <textarea id="noteContent"
+                    placeholder="Write your study notes, ideas and reminders..."></textarea>
+
+                <button class="primary" onclick="saveNote()">
+                    Save Note
+                </button>
+
+                <div id="notesList"></div>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>🔔 Reminder Settings</h2>
+
+                <p style="color:#aaa1ba;font-size:12px;line-height:1.8;margin-top:12px">
+                    Email reminders are sent automatically when the configured
+                    reminder time is reached, provided email settings are enabled
+                    in the backend.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <h2>📋 All Deadlines</h2>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0 unora-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Subject</th>
+                        <th>Category</th>
+                        <th>Due Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="deadlinesTableBody"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- DEADLINE MODAL -->
+
+<div class="modal" id="taskModal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+            <h2 id="modalTitle">Add Deadline</h2>
+            <button class="close" onclick="closeTaskModal()">×</button>
+        </div>
+
+        <form id="taskForm">
+
+            <input type="hidden" id="taskId">
+
+            <label>Task Name *</label>
+            <input id="taskName" required placeholder="Assignment, Exam, Project...">
+
+            <label>Description</label>
+            <textarea id="taskDescription"
+                placeholder="Add task details"></textarea>
+
+            <div class="form-row">
+
+                <div>
+                    <label>Subject</label>
+                    <input id="taskSubject" placeholder="Subject name">
+                </div>
+
+                <div>
+                    <label>Category</label>
+                    <select id="taskCategory">
+                        <option>Assignment</option>
+                        <option>Exam</option>
+                        <option>Project</option>
+                        <option>Submission</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <label>Deadline Date & Time *</label>
+            <input type="datetime-local" id="taskDate" required>
+
+            <div class="form-row">
+
+                <div>
+                    <label>Priority</label>
+                    <select id="taskPriority">
+                        <option>Urgent</option>
+                        <option>High</option>
+                        <option selected>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Status</label>
+                    <select id="taskStatus">
+                        <option>Not Started</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <label>Email Reminder</label>
+            <select id="reminderHours">
+                <option value="1">1 hour before</option>
+                <option value="6">6 hours before</option>
+                <option value="12">12 hours before</option>
+                <option value="24" selected>24 hours before</option>
+                <option value="48">2 days before</option>
+            </select>
+
+            <p id="message"></p>
+
+            <div class="form-buttons">
+                <button type="submit" class="primary">Save Deadline</button>
+                <button type="button" class="secondary"
+                    onclick="closeTaskModal()">Cancel</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    
+
+const API = "http://127.0.0.1:5000/api";
+
+const studentId = localStorage.getItem("studentId");
+const studentName = localStorage.getItem("studentName");
+console.log("Logged-in Student ID:", studentId);
+
+if (!studentId || !studentName) {
+    window.location.href = "login.html";
+}
+
+document.getElementById("profileName").textContent =
+    studentName || "Student";
+
+let deadlines = [];
+let notes = [];
+
+let currentDate = new Date();
+let selectedDate = new Date();
+
+const dateKey = date => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+};
+
+function logout() {
+    localStorage.removeItem("studentName");
+    localStorage.removeItem("studentId");
+    window.location.href = "login.html";
+}
+
+async function apiRequest(url, options = {}) {
+    const response = await fetch(API + url, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.message || "Something went wrong");
+    }
+
+    return result;
+}
+let editingNoteId = null;
+async function loadDeadlines() {
+    try {
+        deadlines = await apiRequest(
+            `/deadlines?student_id=${studentId}`
+        );
+
+        renderCalendar();
+        renderTasks();
+        renderTable();
+        renderStats();
+        showNotifications();
+
+    } catch (error) {
+        document.getElementById("taskList").innerHTML =
+            `<p class="empty">${error.message}</p>`;
+        document.getElementById("deadlinesTableBody").innerHTML =
+            `<tr><td colspan="8" class="text-center text-secondary py-4">${error.message}</td></tr>`;
+    }
+}
+
+function renderCalendar() {
+
+    const calendar = document.getElementById("calendar");
+
+    calendar.innerHTML = "";
+
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+
+    document.getElementById("monthYear").textContent =
+        currentDate.toLocaleString("en-US", {
+            month: "long",
+            year: "numeric"
+        });
+
+    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    days.forEach(day => {
+        const element = document.createElement("div");
+        element.className = "day-name";
+        element.textContent = day;
+        calendar.appendChild(element);
+    });
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const lastDate = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        empty.className = "day";
+        calendar.appendChild(empty);
+    }
+
+    for (let day = 1; day <= lastDate; day++) {
+
+        const date = new Date(year, month, day);
+        const key = dateKey(date);
+
+        const tasks = deadlines.filter(task =>
+            task.due_at.substring(0, 10) === key
+        );
+
+        const cell = document.createElement("div");
+        cell.className = "day";
+
+        if (key === dateKey(new Date())) {
+            cell.classList.add("today");
+        }
+
+        if (key === dateKey(selectedDate)) {
+            cell.classList.add("selected");
+        }
+
+        if (tasks.some(t =>
+            t.priority === "Urgent" && t.status !== "Completed"
+        )) {
+            cell.classList.add("has-urgent");
+        }
+
+        const number = document.createElement("div");
+        number.className = "day-number";
+        number.textContent = day;
+        cell.appendChild(number);
+
+        if (tasks.length) {
+            const count = document.createElement("span");
+            count.className = "day-count";
+            count.textContent = `${tasks.length} task(s)`;
+            cell.appendChild(count);
+        }
+
+        cell.addEventListener("click", () => {
+            selectedDate = date;
+            renderCalendar();
+            renderTasks();
+        });
+
+        calendar.appendChild(cell);
+    }
+}
+
+function changeMonth(amount) {
+    currentDate.setMonth(currentDate.getMonth() + amount);
+    renderCalendar();
+}
+
+function renderTasks() {
+
+    const key = dateKey(selectedDate);
+
+    document.getElementById("selectedDateTitle").textContent =
+        "Tasks for " + selectedDate.toLocaleDateString();
+
+    const list = document.getElementById("taskList");
+
+    const filtered = deadlines.filter(task =>
+        task.due_at.substring(0, 10) === key
+    );
+
+    if (!filtered.length) {
+        list.innerHTML = `<p class="empty">No deadlines on this date.</p>`;
+        return;
+    }
+
+    list.innerHTML = "";
+
+    filtered.forEach(task => {
+
+        const due = new Date(task.due_at);
+        const overdue = due < new Date() &&
+                        task.status !== "Completed";
+
+        const card = document.createElement("div");
+
+        card.className =
+            `task ${task.priority.toLowerCase()} ${overdue ? "overdue" : ""}`;
+
+        const heading = document.createElement("h3");
+        heading.textContent = task.title;
+
+        const priority = document.createElement("span");
+        priority.className = `priority ${task.priority}`;
+        priority.textContent = task.priority;
+
+        const description = document.createElement("p");
+        description.textContent = task.description || "No description";
+
+        const subject = document.createElement("p");
+        subject.textContent =
+            `${task.category} • ${task.subject || "No subject"}`;
+
+        const dueText = document.createElement("p");
+        dueText.textContent =
+            `Due: ${due.toLocaleString()}` +
+            (overdue ? " • OVERDUE" : "");
+
+        const status = document.createElement("select");
+        status.className = "status";
+
+        ["Not Started", "In Progress", "Completed"].forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            option.selected = task.status === value;
+            status.appendChild(option);
+        });
+
+        status.addEventListener("change", () =>
+            changeStatus(task, status.value)
+        );
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const edit = document.createElement("button");
+        edit.className = "secondary";
+        edit.textContent = "Edit";
+        edit.onclick = () => editTask(task);
+
+        const remove = document.createElement("button");
+        remove.className = "danger";
+        remove.textContent = "Delete";
+        remove.onclick = () => deleteTask(task.id);
+
+        actions.append(edit, remove);
+
+        const header = document.createElement("div");
+        header.style.display = "flex";
+        header.style.justifyContent = "space-between";
+        header.style.gap = "10px";
+        header.style.alignItems = "center";
+
+        header.append(heading, priority);
+
+        card.append(header, description, subject, dueText, status, actions);
+
+        list.appendChild(card);
+    });
+}
+
+function renderTable() {
+
+    const tbody = document.getElementById("deadlinesTableBody");
+    tbody.innerHTML = "";
+
+    if (!deadlines.length) {
+        tbody.innerHTML =
+            `<tr><td colspan="8" class="text-center py-4" style="color:#9586a8;">No deadlines found.</td></tr>`;
+        return;
+    }
+
+    deadlines.forEach((task, index) => {
+
+        const due = new Date(task.due_at);
+        const overdue = due < new Date() && task.status !== "Completed";
+
+        const row = document.createElement("tr");
+
+        const numCell = document.createElement("td");
+        numCell.textContent = index + 1;
+
+        const titleCell = document.createElement("td");
+        titleCell.textContent = task.title;
+        titleCell.style.fontWeight = "600";
+
+        const subjectCell = document.createElement("td");
+        subjectCell.textContent = task.subject || "-";
+
+        const categoryCell = document.createElement("td");
+        categoryCell.textContent = task.category;
+
+        const dueCell = document.createElement("td");
+        dueCell.textContent = due.toLocaleString() + (overdue ? " • OVERDUE" : "");
+        if (overdue) {
+            dueCell.style.color = "#ff8888";
+        }
+
+        const priorityCell = document.createElement("td");
+        const priorityBadge = document.createElement("span");
+        priorityBadge.className = `priority ${task.priority}`;
+        priorityBadge.textContent = task.priority;
+        priorityCell.appendChild(priorityBadge);
+
+        const statusCell = document.createElement("td");
+        statusCell.textContent = task.status;
+
+        const actionCell = document.createElement("td");
+        actionCell.style.whiteSpace = "nowrap";
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "secondary";
+        editBtn.style.fontSize = "11px";
+        editBtn.style.padding = "6px 10px";
+        editBtn.style.marginRight = "6px";
+        editBtn.textContent = "Edit";
+        editBtn.onclick = () => editTask(task);
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "danger";
+        deleteBtn.style.fontSize = "11px";
+        deleteBtn.style.padding = "6px 10px";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.onclick = () => deleteTask(task.id);
+
+        actionCell.append(editBtn, deleteBtn);
+
+        row.append(
+            numCell,
+            titleCell,
+            subjectCell,
+            categoryCell,
+            dueCell,
+            priorityCell,
+            statusCell,
+            actionCell
+        );
+
+        tbody.appendChild(row);
+    });
+}
+
+function renderStats() {
+
+    const today = dateKey(new Date());
+
+    const dueToday = deadlines.filter(t =>
+        t.due_at.substring(0, 10) === today &&
+        t.status !== "Completed"
+    ).length;
+
+    const upcoming = deadlines.filter(t => {
+        const due = new Date(t.due_at);
+        return due > new Date() && t.status !== "Completed";
+    }).length;
+
+    const completed = deadlines.filter(t =>
+        t.status === "Completed"
+    ).length;
+
+    const total = deadlines.length;
+
+    const percentage = total
+        ? Math.round((completed / total) * 100)
+        : 0;
+
+    document.getElementById("dueToday").textContent = dueToday;
+    document.getElementById("upcoming").textContent = upcoming;
+    document.getElementById("completed").textContent = completed;
+    document.getElementById("total").textContent = total;
+
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        `${completed} of ${total} tasks completed`;
+}
+
+function showNotifications() {
+
+    const now = new Date();
+
+    const attention = deadlines.filter(task => {
+
+        if (task.status === "Completed") return false;
+
+        const due = new Date(task.due_at);
+        const hours = (due - now) / 3600000;
+
+        return hours < 24;
+
+    });
+
+    const notice = document.getElementById("notice");
+
+    if (attention.length) {
+        notice.style.display = "block";
+        notice.textContent =
+            `⚠ Attention! You have ${attention.length} deadline(s) due within 24 hours or overdue.`;
+    } else {
+        notice.style.display = "none";
+    }
+}
+
+function openTaskModal() {
+
+    document.getElementById("taskForm").reset();
+    document.getElementById("taskId").value = "";
+    document.getElementById("modalTitle").textContent = "Add Deadline";
+    document.getElementById("message").textContent = "";
+
+    const date = new Date(selectedDate);
+    date.setHours(17, 0, 0, 0);
+
+    const localDate = new Date(
+        date.getTime() - date.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 16);
+
+    document.getElementById("taskDate").value = localDate;
+
+    document.getElementById("taskModal").style.display = "flex";
+}
+
+function closeTaskModal() {
+    document.getElementById("taskModal").style.display = "none";
+}
+
+function editTask(task) {
+
+    document.getElementById("taskId").value = task.id;
+    document.getElementById("taskName").value = task.title;
+    document.getElementById("taskDescription").value = task.description;
+    document.getElementById("taskSubject").value = task.subject;
+    document.getElementById("taskCategory").value = task.category;
+    document.getElementById("taskPriority").value = task.priority;
+    document.getElementById("taskStatus").value = task.status;
+    document.getElementById("reminderHours").value = task.reminder_hours;
+
+    document.getElementById("taskDate").value =
+        task.due_at.substring(0, 16);
+
+    document.getElementById("modalTitle").textContent = "Edit Deadline";
+
+    document.getElementById("taskModal").style.display = "flex";
+}
+
+document.getElementById("taskForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const id = document.getElementById("taskId").value;
+
+        const data = {
+            student_id: Number(studentId),
+            title: document.getElementById("taskName").value.trim(),
+            description: document.getElementById("taskDescription").value,
+            subject: document.getElementById("taskSubject").value,
+            category: document.getElementById("taskCategory").value,
+            due_at: document.getElementById("taskDate").value,
+            priority: document.getElementById("taskPriority").value,
+            status: document.getElementById("taskStatus").value,
+            reminder_hours: Number(
+                document.getElementById("reminderHours").value
+            )
+        };
+
+        try {
+
+            if (id) {
+                await apiRequest(`/deadlines/${id}`, {
+                    method: "PUT",
+                    body: JSON.stringify(data)
+                });
+            } else {
+                await apiRequest("/deadlines", {
+                    method: "POST",
+                    body: JSON.stringify(data)
+                });
+            }
+
+            closeTaskModal();
+            await loadDeadlines();
+
+        } catch (error) {
+            document.getElementById("message").textContent = error.message;
+        }
+    }
+);
+
+async function changeStatus(task, status) {
+
+    try {
+
+        await apiRequest(`/deadlines/${task.id}`, {
+            method: "PUT",
+            body: JSON.stringify({
+                student_id: Number(studentId),
+                status: status
+            })
+        });
+
+        await loadDeadlines();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function deleteTask(id) {
+
+    if (!confirm("Are you sure you want to delete this deadline?")) {
+        return;
+    }
+
+    try {
+
+        await apiRequest(
+            `/deadlines/${id}?student_id=${studentId}`,
+            { method: "DELETE" }
+        );
+
+        await loadDeadlines();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+/* NOTEPAD */
+
+async function loadNotes() {
+
+    try {
+
+        notes = await apiRequest(
+            `/notes?student_id=${studentId}`
+        );
+
+        renderNotes();
+
+    } catch (error) {
+        document.getElementById("notesList").textContent = error.message;
+    }
+}
+
+async function saveNote() {
+
+    const title =
+        document.getElementById("noteTitle").value.trim()
+        || "Untitled Note";
+
+    const content =
+        document.getElementById("noteContent").value;
+
+    if (!content.trim()) {
+        alert("Please enter your note.");
+        return;
+    }
+
+    try {
+
+        await apiRequest("/notes", {
+            method: "POST",
+            body: JSON.stringify({
+                student_id: Number(studentId),
+                id: editingNoteId,
+                title: title,
+                content: content
+            })
+        });
+
+        editingNoteId = null;
+
+        document.getElementById("noteTitle").value = "";
+        document.getElementById("noteContent").value = "";
+
+        await loadNotes();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+function renderNotes() {
+
+    const list = document.getElementById("notesList");
+    list.innerHTML = "";
+
+    if (!notes.length) {
+        list.innerHTML = `<p class="empty">No saved notes yet.</p>`;
+        return;
+    }
+
+    notes.forEach(note => {
+
+        const card = document.createElement("div");
+        card.className = "note-card";
+
+        const heading = document.createElement("h4");
+        heading.textContent = note.title;
+
+        const content = document.createElement("p");
+        content.textContent = note.content;
+
+        const edit = document.createElement("button");
+        edit.className = "secondary";
+        edit.textContent = "Edit";
+
+        edit.onclick = () => {
+
+    editingNoteId = note.id;
+
+    document.getElementById("noteTitle").value = note.title;
+    document.getElementById("noteContent").value = note.content;
+
+};
+
+        const remove = document.createElement("button");
+        remove.className = "danger";
+        remove.textContent = "Delete";
+        remove.onclick = () => deleteNote(note.id, true);
+
+        card.append(heading, content, edit, remove);
+        list.appendChild(card);
+    });
+}
+
+async function deleteNote(id, shouldDelete) {
+
+    if (!shouldDelete) return;
+
+    if (!confirm("Delete this note?")) return;
+
+    try {
+
+        await apiRequest(
+            `/notes/${id}?student_id=${studentId}`,
+            { method: "DELETE" }
+        );
+
+        await loadNotes();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+/* START */
+
+async function initialize() {
+    await loadDeadlines();
+    await loadNotes();
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
