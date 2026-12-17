@@ -1,5 +1,6 @@
 
-from flask import Flask
+import os
+from flask import Flask, send_from_directory
 from flask_cors import CORS
 from apscheduler.schedulers.background import BackgroundScheduler
 from dotenv import load_dotenv
@@ -16,7 +17,12 @@ from reminders import check_deadline_reminders, check_project_reminders, check_c
 
 load_dotenv()
 
-app = Flask(__name__)
+FRONTEND_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "frontend"
+)
+
+app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
 CORS(app)
 
 # Create database tables
@@ -33,7 +39,7 @@ app.register_blueprint(career_bp, url_prefix="/api")
 
 @app.route("/")
 def home():
-    return "Welcome to UNORA Backend!"
+    return send_from_directory(FRONTEND_DIR, "welcome.html")
 
 
 # Reminder scheduler

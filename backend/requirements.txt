@@ -3,3 +3,4 @@ flask-cors
 Werkzeug
 APScheduler
 python-dotenv
+gunicorn

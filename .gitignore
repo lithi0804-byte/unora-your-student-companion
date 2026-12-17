@@ -1,0 +1,14 @@
+# Environment & secrets
+backend/.env
+.env
+
+# Local database & user uploads
+backend/unora.db
+*.db
+uploads/
+
+# Python cache & virtual environments
+__pycache__/
+*.pyc
+.venv/
+venv/
